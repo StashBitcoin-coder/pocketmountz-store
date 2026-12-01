@@ -1,5 +1,6 @@
 import { getDb } from '../../../../lib/db';
 import { Resend } from 'resend';
+import { EMAIL_FROM } from '../../../../lib/email';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -18,7 +19,7 @@ export async function POST(req) {
     `;
 
     await resend.emails.send({
-      from: 'onboarding@resend.dev',
+      from: EMAIL_FROM,
       to: email,
       subject: 'PocketMountz — Your bid verification code',
       html: `

@@ -28,7 +28,16 @@ function Countdown({ endsAt, onEnd }) {
   return <span className={urgent ? 'auction-timer urgent' : 'auction-timer'}>{time}</span>;
 }
 
-export default function AuctionClient({ auction: initial }) {
+// How a finished auction turned out. Same rules as /api/cron/end-auctions.
+function outcomeOf(a) {
+  if (a.outcome) return a.outcome;
+  if (a.status === 'no_bids' || a.status === 'reserve_not_met') return a.status;
+  if (!a.bid_count || Number(a.bid_count) === 0) return 'no_bids';
+  if (a.reserve_price && Number(a.current_bid) < Number(a.reserve_price)) return 'reserve_not_met';
+  return 'sold';
+}
+
+export default function AuctionClient({ auction: initial, onEnded }) {
   var [auction, setAuction] = useState(initial);
   var [step, setStep] = useState('bid'); // bid | verify | checkout | done
   var [name, setName] = useState('');
@@ -115,16 +124,16 @@ export default function AuctionClient({ auction: initial }) {
         </div>
 
         <div className="auction-info-col">
-          <p className="eyebrow">Live Auction</p>
+          <p className="eyebrow">{ended ? 'Auction Ended' : 'Live Auction'}</p>
           <h1 className="auction-title">{auction.product_title}</h1>
 
-          {auction.reserve_price && Number(auction.current_bid) < Number(auction.reserve_price) && (
+          {!ended && auction.reserve_price && Number(auction.current_bid) < Number(auction.reserve_price) && (
             <p className="auction-reserve-notice">Reserve not yet met</p>
           )}
 
           <div className="auction-stats">
             <div className="auction-stat">
-              <div className="auction-stat-label">Current Bid</div>
+              <div className="auction-stat-label">{ended ? 'Final Bid' : 'Current Bid'}</div>
               <div className="auction-stat-val">{Number(auction.current_bid) > 0 ? money(auction.current_bid) : money(auction.starting_bid)}</div>
             </div>
             <div className="auction-stat time-left">
@@ -132,7 +141,7 @@ export default function AuctionClient({ auction: initial }) {
               <div className="auction-stat-val">
                 {ended
                   ? <span className="auction-timer">Closed</span>
-                  : <Countdown endsAt={auction.ends_at} onEnd={function () { setEnded(true); }} />}
+                  : <Countdown endsAt={auction.ends_at} onEnd={function () { setEnded(true); if (onEnded) onEnded(); }} />}
               </div>
             </div>
             <div className="auction-stat">
@@ -203,10 +212,16 @@ export default function AuctionClient({ auction: initial }) {
             </div>
           )}
 
-          {ended && auction.current_winner_name && (
+          {ended && (
             <div className="auction-ended-banner">
               <strong>Auction Closed</strong>
-              <p>Winning bid: {money(auction.current_bid)}</p>
+              <p>
+                {outcomeOf(auction) === 'sold'
+                  ? 'Sold for ' + money(auction.current_bid)
+                  : outcomeOf(auction) === 'reserve_not_met'
+                    ? 'Ended — reserve not met'
+                    : 'Ended — no bids'}
+              </p>
             </div>
           )}
 

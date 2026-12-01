@@ -1,5 +1,6 @@
 import { getDb } from '../../../lib/db';
 import { Resend } from 'resend';
+import { EMAIL_FROM } from '../../../lib/email';
 import { DROP } from '../../../lib/dropConfig';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -42,7 +43,7 @@ export async function POST(req) {
       var w = winners[i];
       try {
         await resend.emails.send({
-          from: 'PocketMountz <onboarding@resend.dev>',
+          from: EMAIL_FROM,
           to: w.email,
           subject: 'You won the ' + DROP.title + ' drop!',
           html: `
