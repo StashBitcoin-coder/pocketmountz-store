@@ -19,6 +19,13 @@ export default function Browse({ collections }) {
     var params = new URLSearchParams(window.location.search);
     var a = params.get('artist');
     if (a) setArtist(a);
+    // ?piece=<handle> (from the Home page preview) opens that piece's popup
+    var piece = params.get('piece');
+    if (piece) {
+      var found = allProducts.find(function (p) { return p.handle === piece; });
+      if (found) setModal(found);
+      if (!a) setArtist('all');
+    }
   }, []);
   const [tier, setTier] = useState('all');
   const [status, setStatus] = useState('all');

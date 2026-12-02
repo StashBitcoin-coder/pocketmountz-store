@@ -21,7 +21,7 @@ export default async function Home() {
       collections(first: 20) {
         edges { node { title handle image { url } } }
       }
-      products(first: 8) {
+      products(first: 250) {
         edges { node { title handle priceRange { minVariantPrice { amount currencyCode } } images(first:1){ edges { node { url } } } } }
       }
     }`);
@@ -29,8 +29,13 @@ export default async function Home() {
     artists = d.collections.edges.map(function (e) { return e.node; });
   } catch (e) {}
 
-  const crown = products[0];
-  const grid = products.slice(1, 6);
+  // "Preview the collection": 5 random pieces with a photo, different on every visit
+  const withPhoto = products.filter(function (p) { return p.images.edges.length > 0; });
+  for (let i = withPhoto.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = withPhoto[i]; withPhoto[i] = withPhoto[j]; withPhoto[j] = t;
+  }
+  const grid = withPhoto.slice(0, 5);
 
   return (
     <>
@@ -92,7 +97,7 @@ export default async function Home() {
               {grid.map(function (p) {
                 var img = p.images.edges[0] ? p.images.edges[0].node.url : null;
                 return (
-                  <a className="pcard" href="/collection" key={p.handle}>
+                  <a className="pcard" href={'/collection?piece=' + encodeURIComponent(p.handle)} key={p.handle}>
                     <div className="pimg">{img ? <img src={img} alt={p.title} /> : <span className="ph">PM</span>}</div>
                     <div className="pm">
                       <div className="pt">{p.title}</div>
