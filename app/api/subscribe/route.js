@@ -2,42 +2,19 @@ import { getDb } from '../../../lib/db';
 
 export const dynamic = 'force-dynamic';
 
-// Adds the email to Shopify customers (subscribed to email marketing), the same way
-// the coming-soon page (pocketmountz-site/api/subscribe.js) does. Needs these settings
-// in Vercel: SHOPIFY_STORE, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET.
+// Hands the email to the coming-soon site's sign-up service (pocketmountz-site/api/subscribe.js),
+// which adds it to the Canvas Shopify customer list. One list for every sign-up.
+const SIGNUP_FORWARD_URL = process.env.SIGNUP_FORWARD_URL || 'https://www.pocketmountz.com/api/subscribe';
+
 async function addToShopify(email) {
-  const STORE = process.env.SHOPIFY_STORE;
-  const CID = process.env.SHOPIFY_CLIENT_ID;
-  const SECRET = process.env.SHOPIFY_CLIENT_SECRET;
-  if (!STORE || !CID || !SECRET) return { ok: false, reason: 'Shopify settings missing' };
-
-  const form = new URLSearchParams();
-  form.set('grant_type', 'client_credentials');
-  form.set('client_id', CID);
-  form.set('client_secret', SECRET);
-  const tokRes = await fetch(`https://${STORE}/admin/oauth/access_token`, {
+  const res = await fetch(SIGNUP_FORWARD_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
-    body: form.toString(),
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ email }),
   });
-  const tok = await tokRes.json().catch(() => null);
-  if (!tokRes.ok || !tok || !tok.access_token) return { ok: false, reason: 'Shopify auth failed (' + tokRes.status + ')' };
-
-  const cRes = await fetch(`https://${STORE}/admin/api/2025-10/customers.json`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Shopify-Access-Token': tok.access_token, Accept: 'application/json' },
-    body: JSON.stringify({
-      customer: {
-        email,
-        tags: 'pocketmountz-store',
-        email_marketing_consent: { state: 'subscribed', opt_in_level: 'single_opt_in' },
-      },
-    }),
-  });
-  if (cRes.ok) return { ok: true };
-  const text = await cRes.text();
-  if (cRes.status === 422 && text.toLowerCase().includes('taken')) return { ok: true, existing: true };
-  return { ok: false, reason: 'Shopify create failed (' + cRes.status + '): ' + text.slice(0, 200) };
+  const text = await res.text();
+  if (res.ok) return { ok: true };
+  return { ok: false, reason: 'Sign-up service failed (' + res.status + '): ' + text.slice(0, 200) };
 }
 
 export async function POST(req) {
