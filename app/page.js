@@ -48,7 +48,7 @@ export default async function Home() {
               <p className="crown-story">This card is the proof of concept. A real object, made by a real artist, with its existence permanently sealed on the oldest blockchain in the world.</p>
               <p className="crown-story">Not a certificate. Not a scan. The work itself. Proven.</p>
               <p className="crown-story">Collecting was never supposed to be a speculative strategy. It was supposed to mean something. This is where that starts again.</p>
-              <a className="btn gold crown-btn" href="https://pocketmounts.com" target="_blank" rel="noopener noreferrer">View the piece</a>
+              <a className="btn gold crown-btn" href="https://pocketmounts.com" target="_blank" rel="noopener noreferrer">Explore the Ordinal Vault</a>
             </div>
             <div className="crown-img-col">
               <img src="/crown-bg.jpg" alt="The Crown — PocketMountz #2" className="crown-photo" />

@@ -181,7 +181,8 @@ button.pcard{cursor:pointer;text-align:left;width:100%;font:inherit;padding:0;}
 .clear-btn:hover{color:var(--gold);}
 .sel-disabled select{opacity:.4;cursor:not-allowed;}
 .modal-sold-banner{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:1.4rem;letter-spacing:.2em;color:#fff;}
-.modal-locked{font-size:13px;color:var(--text2);font-style:italic;}
+.modal-vault-link{display:inline-block;font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold2);padding-bottom:2px;}
+.modal-vault-link:hover{border-color:var(--gold);}
 .ai .av{overflow:hidden;}
 .ai .av img{width:100%;height:100%;object-fit:cover;display:block;}
 .browse-ai .bavimg{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--rule);transition:border-color .12s,transform .12s;display:block;}
@@ -191,7 +192,7 @@ button.pcard{cursor:pointer;text-align:left;width:100%;font:inherit;padding:0;}
 .modal-box{background:var(--panel);border:1px solid var(--rule);border-radius:14px;max-width:760px;width:100%;display:flex;overflow:hidden;position:relative;max-height:90vh;}
 .modal-close{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--text2);font-size:18px;cursor:pointer;z-index:1;line-height:1;padding:4px;}
 .modal-close:hover{color:var(--white);}
-.modal-img{width:50%;flex-shrink:0;overflow:hidden;background:#111;display:flex;align-items:center;justify-content:center;}
+.modal-img{position:relative;width:50%;flex-shrink:0;overflow:hidden;background:#111;display:flex;align-items:center;justify-content:center;}
 .modal-img img{width:100%;height:100%;object-fit:cover;}
 .modal-info{flex:1;min-height:0;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-start;gap:14px;overflow-y:auto;}
 .modal-info h2{font-family:var(--display);font-weight:800;font-size:clamp(1.1rem,3vw,1.5rem);color:var(--white);line-height:1.1;}

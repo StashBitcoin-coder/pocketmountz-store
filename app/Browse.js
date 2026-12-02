@@ -192,7 +192,9 @@ export default function Browse({ collections }) {
               <div className="modal-price">{money(modal.priceRange.minVariantPrice)}</div>
               {modal.availableForSale
                 ? modal.description && <p className="modal-desc">{modal.description}</p>
-                : <p className="modal-locked">🔒 Sign in to view details on sold works.</p>
+                : modal.tags.includes('tier:ordinal') && (
+                    <a className="modal-vault-link" href="https://pocketmounts.com" target="_blank" rel="noopener noreferrer">View on the Ordinal Vault →</a>
+                  )
               }
               {modal.tags.length > 0 && (
                 <div className="modal-tags">
