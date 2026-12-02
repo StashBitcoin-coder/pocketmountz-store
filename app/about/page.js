@@ -1,4 +1,5 @@
 import Header from '../Header';
+import PageBackdrop from '../PageBackdrop';
 import AboutContent from './AboutContent';
 import { shopify } from '../../lib/shopify';
 
@@ -21,6 +22,7 @@ export default async function About() {
   } catch (e) {}
   return (
     <>
+      <PageBackdrop />
       <Header />
       <AboutContent artists={artists} />
     </>

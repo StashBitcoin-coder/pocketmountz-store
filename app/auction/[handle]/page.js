@@ -1,5 +1,6 @@
 import { getDb } from '../../../lib/db';
 import Header from '../../Header';
+import PageBackdrop from '../../PageBackdrop';
 import AuctionClient from './AuctionClient';
 import { notFound } from 'next/navigation';
 
@@ -14,6 +15,7 @@ export default async function AuctionPage({ params }) {
 
   return (
     <>
+      <PageBackdrop />
       <Header />
       <div className="wrap">
         <AuctionClient auction={auction} />

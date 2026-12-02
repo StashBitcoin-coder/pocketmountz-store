@@ -452,3 +452,9 @@ button.pcard{cursor:pointer;text-align:left;width:100%;font:inherit;padding:0;}
   .auction-title{font-size:22px;}
   .auction-stat-val{font-size:18px;}
 }
+
+/* Artwork backdrop (Home + Collection) — fixed behind content, muted by an overlay */
+.page-backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#0C0C0C url('https://cdn.shopify.com/s/files/1/0936/6736/1067/files/a_high_contrast_stylized_digital_artwork_graphic.png?v=1796169135&width=1400') center/contain no-repeat;}
+.page-backdrop::after{content:'';position:absolute;inset:0;background:rgba(12,12,12,.78);}
+body.lightmode .page-backdrop{background-color:#F2F0EB;}
+body.lightmode .page-backdrop::after{background:rgba(242,240,235,.86);}

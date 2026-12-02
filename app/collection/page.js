@@ -1,5 +1,6 @@
 import { shopify } from '../../lib/shopify';
 import Header from '../Header';
+import PageBackdrop from '../PageBackdrop';
 import Browse from '../Browse';
 
 export const dynamic = 'force-dynamic';
@@ -60,6 +61,7 @@ export default async function Collection() {
   } catch (e) {}
   return (
     <>
+      <PageBackdrop />
       <Header />
       <div className="wrap collection-wrap">
         <Browse collections={collections} />

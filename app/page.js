@@ -1,5 +1,6 @@
 import { shopify } from '../lib/shopify';
 import Header from './Header';
+import PageBackdrop from './PageBackdrop';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,6 +34,7 @@ export default async function Home() {
 
   return (
     <>
+      <PageBackdrop />
       <Header />
       <div className="wrap">
 
