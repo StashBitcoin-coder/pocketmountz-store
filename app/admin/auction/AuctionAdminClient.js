@@ -90,7 +90,8 @@ export default function AuctionAdminClient() {
     e.preventDefault();
     setLoading(true); setMsg('');
     var endpoint = editing ? '/api/admin/update-auction' : '/api/admin/create-auction';
-    var payload = Object.assign({}, form, { secret });
+    // original_handle = the auction being edited, so changing its handle still finds it
+    var payload = Object.assign({}, form, { secret: secret, original_handle: editing || undefined });
     if (payload.starts_at) payload.starts_at = new Date(payload.starts_at).toISOString();
     if (payload.ends_at) payload.ends_at = new Date(payload.ends_at).toISOString();
     if (payload.starting_bid) payload.starting_bid = Number(payload.starting_bid);
@@ -114,7 +115,9 @@ export default function AuctionAdminClient() {
     await fetch('/api/admin/update-auction', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ secret, product_handle: handle, status: 'ended' }),
+      // End it by moving its end time to now — the end-of-auction job (runs every minute)
+      // then closes it properly: bills/emails the winner and emails you the result.
+      body: JSON.stringify({ secret, product_handle: handle, ends_at: new Date().toISOString() }),
     });
     reload();
   }
@@ -265,7 +268,7 @@ export default function AuctionAdminClient() {
                   <button className="admin-btn" onClick={function () { editAuction(a); }}>Edit</button>
                   {a.status === 'active' && <button className="admin-btn danger" onClick={function () { endAuction(a.product_handle); }}>End</button>}
                   {a.status !== 'active' && <button className="admin-btn danger" onClick={function () { deleteAuction(a.product_handle); }}>Delete</button>}
-                  <a className="admin-btn" href={'/auction/' + a.product_handle} target="_blank" rel="noopener noreferrer">View</a>
+                  <a className="admin-btn" href={'/auction/' + encodeURIComponent(a.product_handle)} target="_blank" rel="noopener noreferrer">View</a>
                 </div>
               </div>
             );
