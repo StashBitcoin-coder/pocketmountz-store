@@ -41,7 +41,8 @@ export default function AuctionAdminClient() {
         product_handle: p.handle,
         product_title: p.title,
         variant_id: p.variant_id || '',
-        image_url: p.image_url || '',
+        // keep a pasted image/video link; only fill in the product photo if the box is empty
+        image_url: f.image_url || p.image_url || '',
         starting_bid: f.starting_bid,
       });
     });

@@ -507,3 +507,4 @@ body.lightmode .page-backdrop::after{background:rgba(242,240,235,.86);}
 .auction-img-link:hover{opacity:.9;}
 .auction-piece-link{display:block;text-align:center;margin-top:10px;font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);text-decoration:none;}
 .auction-piece-link:hover{text-decoration:underline;}
+.auction-video-link{display:block;}

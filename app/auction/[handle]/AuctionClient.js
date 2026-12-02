@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
+import { isVideoUrl } from '../../../lib/media';
 
 function money(n) { return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2 }); }
 
@@ -117,8 +118,11 @@ export default function AuctionClient({ auction: initial, onEnded }) {
       <div className="auction-grid">
         <div className="auction-img-col">
           {auction.image_url
-            ? (auction.image_url.includes('.mp4') || auction.image_url.includes('.mov') || auction.image_url.includes('.webm') || auction.image_url.includes('/videos/'))
-              ? <video className="auction-img auction-video" src={auction.image_url} autoPlay loop muted playsInline controls />
+            ? isVideoUrl(auction.image_url)
+              ? auction.shop_handle
+                // clickable like the photo: opens the piece's popup on the Collection page
+                ? <a href={'/collection?piece=' + encodeURIComponent(auction.shop_handle)} title="View this piece in the collection" className="auction-video-link"><video className="auction-img auction-video auction-img-link" src={auction.image_url} autoPlay loop muted playsInline /></a>
+                : <video className="auction-img auction-video" src={auction.image_url} autoPlay loop muted playsInline controls />
               : auction.shop_handle
                 ? <a href={'/collection?piece=' + encodeURIComponent(auction.shop_handle)} title="View this piece in the collection"><img className="auction-img auction-img-link" src={auction.image_url} alt={auction.product_title} /></a>
                 : <img className="auction-img" src={auction.image_url} alt={auction.product_title} />

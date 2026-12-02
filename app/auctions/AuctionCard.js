@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { isVideoUrl } from '../../lib/media';
 
 function money(n) { return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2 }); }
 
@@ -28,12 +29,7 @@ function MiniTimer({ endsAt }) {
 }
 
 export default function AuctionCard({ auction }) {
-  var isVideo = auction.image_url && (
-    auction.image_url.includes('.mp4') ||
-    auction.image_url.includes('.mov') ||
-    auction.image_url.includes('.webm') ||
-    auction.image_url.includes('/videos/')
-  );
+  var isVideo = isVideoUrl(auction.image_url);
   var currentBid = Number(auction.current_bid) > 0 ? auction.current_bid : auction.starting_bid;
 
   return (
