@@ -30,7 +30,7 @@ export default function AboutContent({ artists }) {
   return (
     <div className="wrap about-wrap">
       <p className="eyebrow">Who We Are</p>
-      <h1 className="about-h1">Integrity.<br />Witnessed.</h1>
+      <h1 className="about-h1">Proven.<br />Public.<br />Permanent.</h1>
       <p className="about-lead">PocketMountz publishes officially licensed Stephen Curry fine art collectibles — museum-quality pieces made by real artists, built to last, with provenance you can verify.</p>
 
       <div className="about-pills">

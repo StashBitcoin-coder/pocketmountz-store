@@ -107,7 +107,7 @@ footer .fsub{font-size:13px;color:var(--text2);margin-bottom:26px;}
 @media(max-width:600px){.hbar{height:52px;}.logo{flex-shrink:0;}.logo img{height:36px;}.hnav{gap:8px;}.hnav a{font-size:10px;letter-spacing:.04em;}.hnav .hide-sm{display:none;}.hnav-sub{display:flex;justify-content:center;gap:32px;padding:6px 16px 10px;border-top:1px solid #222;}.hnav-sub a{font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7E7E7E;text-decoration:none;}.hnav-sub a:hover{color:#C8A44A;}}
 
 .about-wrap{padding-top:14px;padding-bottom:96px;}
-.about-h1{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,5vw,2.6rem);color:var(--white);line-height:1;letter-spacing:-.01em;text-align:left;margin-bottom:12px;}
+.about-h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,5vw,2.4rem);color:var(--white);line-height:1;letter-spacing:-.01em;text-align:left;margin-bottom:12px;}
 .about-lead{font-size:14.5px;color:var(--text);line-height:1.6;max-width:580px;margin:0 0 16px;text-align:left;}
 .about-manifesto{font-size:15px;color:var(--text);line-height:1.75;max-width:600px;margin:24px 0 0;text-align:left;font-style:italic;border-left:3px solid var(--gold);padding-left:20px;}
 .about-manifesto-cite{display:block;margin-top:12px;font-size:13px;font-style:normal;color:var(--text2);font-family:var(--display);letter-spacing:.06em;}
