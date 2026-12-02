@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
 import { isVideoUrl } from '../../../lib/media';
+import PieceModal from '../../PieceModal';
 
 function money(n) { return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2 }); }
 
@@ -113,6 +114,12 @@ export default function AuctionClient({ auction: initial, onEnded }) {
     finally { setLoading(false); }
   }, [auction.id, name, email, amount, maxAmount, code]);
 
+  // "View the piece" popup — opens in place on the auction page
+  var [showPiece, setShowPiece] = useState(false);
+  var pieceHref = auction.shop_handle ? '/collection?piece=' + encodeURIComponent(auction.shop_handle) : undefined;
+  function openPiece(e) { e.preventDefault(); setShowPiece(true); }
+  var closePiece = useCallback(function () { setShowPiece(false); }, []);
+
   return (
     <div className="auction-wrap">
       <div className="auction-grid">
@@ -120,17 +127,18 @@ export default function AuctionClient({ auction: initial, onEnded }) {
           {auction.image_url
             ? isVideoUrl(auction.image_url)
               ? auction.shop_handle
-                // clickable like the photo: opens the piece's popup on the Collection page
-                ? <a href={'/collection?piece=' + encodeURIComponent(auction.shop_handle)} title="View this piece in the collection" className="auction-video-link"><video className="auction-img auction-video auction-img-link" src={auction.image_url} autoPlay loop muted playsInline /></a>
+                // clickable like the photo: opens the piece's popup right here
+                ? <a href={pieceHref} onClick={openPiece} title="View the piece" className="auction-video-link"><video className="auction-img auction-video auction-img-link" src={auction.image_url} autoPlay loop muted playsInline /></a>
                 : <video className="auction-img auction-video" src={auction.image_url} autoPlay loop muted playsInline controls />
               : auction.shop_handle
-                ? <a href={'/collection?piece=' + encodeURIComponent(auction.shop_handle)} title="View this piece in the collection"><img className="auction-img auction-img-link" src={auction.image_url} alt={auction.product_title} /></a>
+                ? <a href={pieceHref} onClick={openPiece} title="View the piece"><img className="auction-img auction-img-link" src={auction.image_url} alt={auction.product_title} /></a>
                 : <img className="auction-img" src={auction.image_url} alt={auction.product_title} />
             : <div className="auction-img-ph">PM</div>}
           {auction.shop_handle && (
-            <a className="auction-piece-link" href={'/collection?piece=' + encodeURIComponent(auction.shop_handle)}>View the piece →</a>
+            <a className="auction-piece-link" href={pieceHref} onClick={openPiece}>View the piece →</a>
           )}
         </div>
+        {showPiece && <PieceModal handle={auction.shop_handle} onClose={closePiece} />}
 
         <div className="auction-info-col">
           <p className="eyebrow">{ended ? 'Auction Ended' : 'Live Auction'}</p>
