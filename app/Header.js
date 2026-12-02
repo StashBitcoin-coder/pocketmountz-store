@@ -1,11 +1,13 @@
 import ThemeToggle from './ThemeToggle';
 import CartIcon from './CartIcon';
+import SoldTicker from './SoldTicker';
 
 export default function Header() {
   return (
     <header>
       <div className="hbar">
         <a className="logo" href="/"><img src="/logo.png" alt="PocketMountz" /></a>
+        <SoldTicker />
         <nav className="hnav">
           <a href="/collection" className="hide-sm">Collection</a>
           <a href="/drop" className="hide-sm">Drop</a>

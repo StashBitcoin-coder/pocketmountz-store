@@ -490,3 +490,16 @@ body.lightmode .page-backdrop::after{background:rgba(242,240,235,.86);}
 .capture-done{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);}
 .capture-error{font-size:12.5px;color:#e05c5c;margin-top:10px;}
 .capture button:disabled{opacity:.6;cursor:default;}
+
+/* Header: rotating recent-sales banner */
+.sold-ticker{position:relative;flex:1 1 auto;min-width:0;max-width:380px;height:32px;margin:0 auto;}
+.st-item{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;border:1px solid #2A2A2A;border-radius:20px;background:#111;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s;white-space:nowrap;}
+.st-item.on{opacity:1;visibility:visible;}
+.st-item:hover{border-color:#7A5F22;}
+.st-pill{flex:none;font-family:var(--display);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#000;background:#C8A44A;border-radius:4px;padding:2px 6px;}
+.st-title{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:#C9C9C9;}
+.st-price{flex:none;font-family:var(--display);font-size:13px;font-weight:700;color:#C8A44A;}
+.st-arrow{flex:none;font-size:11px;color:#7E7E7E;}
+.st-item:hover .st-arrow{color:#C8A44A;}
+@media(prefers-reduced-motion:reduce){.st-item{transition:none;}}
+@media(max-width:600px){.sold-ticker{height:28px;max-width:none;}.st-item{gap:6px;padding:0 9px;}.st-title{font-size:11px;}.st-price{font-size:12px;}.st-arrow{display:none;}}
