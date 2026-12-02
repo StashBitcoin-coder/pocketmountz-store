@@ -13,7 +13,7 @@ export async function POST(req) {
     const { secret } = await req.json();
     if (!SECRET || secret !== SECRET) return Response.json({ error: 'Unauthorized' }, { status: 401 });
     if (!adminConfigured()) {
-      return Response.json({ error: 'Not set up: SHOPIFY_ADMIN_CLIENT_ID / SHOPIFY_ADMIN_CLIENT_SECRET are missing in Vercel.' }, { status: 400 });
+      return Response.json({ error: 'Not set up: add SHOPIFY_ADMIN_TOKEN (or SHOPIFY_ADMIN_CLIENT_ID + SHOPIFY_ADMIN_CLIENT_SECRET) in Vercel.' }, { status: 400 });
     }
     const rows = await getDb()`SELECT variant_id FROM auctions WHERE variant_id IS NOT NULL ORDER BY id DESC LIMIT 1`;
     if (!rows.length) return Response.json({ error: 'No auction with a product to test against.' }, { status: 400 });
