@@ -1,5 +1,8 @@
 import { getDb } from '../../../lib/db';
 
+// Never reuse saved replies from the database, email or Shopify — always ask fresh.
+export const fetchCache = 'force-no-store';
+
 export const dynamic = 'force-dynamic';
 
 // Hands the email to the coming-soon site's sign-up service (pocketmountz-site/api/subscribe.js),

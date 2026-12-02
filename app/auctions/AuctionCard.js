@@ -37,7 +37,7 @@ export default function AuctionCard({ auction }) {
   var currentBid = Number(auction.current_bid) > 0 ? auction.current_bid : auction.starting_bid;
 
   return (
-    <Link href={'/auction/' + auction.product_handle} className="auction-card">
+    <Link href={'/auction/' + encodeURIComponent(auction.product_handle)} className="auction-card">
       <div className="auction-card-media">
         {auction.image_url
           ? isVideo

@@ -1,5 +1,8 @@
 import { getDb } from '../../../lib/db';
 
+// Never reuse saved replies from the database, email or Shopify — always ask fresh.
+export const fetchCache = 'force-no-store';
+
 export async function POST(req) {
   try {
     var { name, email, drop_id } = await req.json();

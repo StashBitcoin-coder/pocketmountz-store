@@ -1,5 +1,8 @@
 import { getDb } from '../../../../lib/db';
 
+// Never reuse saved replies from the database, email or Shopify — always ask fresh.
+export const fetchCache = 'force-no-store';
+
 const SECRET = process.env.ADMIN_SECRET;
 
 export async function GET() {

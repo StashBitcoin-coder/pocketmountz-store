@@ -2,6 +2,9 @@ import { getDb } from '../../../../lib/db';
 import { Resend } from 'resend';
 import { EMAIL_FROM, EMAIL_REPLY_TO } from '../../../../lib/email';
 
+// Never reuse saved replies from the database, email or Shopify — always ask fresh.
+export const fetchCache = 'force-no-store';
+
 const resend = new Resend(process.env.RESEND_API_KEY);
 const DOMAIN = 'qwgc1w-vx.myshopify.com';
 const TOKEN = '8cd7493b55b1de0d87a7fbdd991fae1a';

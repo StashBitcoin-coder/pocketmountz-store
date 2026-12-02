@@ -1,5 +1,8 @@
 import { getDb } from '../../../lib/db';
 
+// Never reuse saved replies from the database, email or Shopify — always ask fresh.
+export const fetchCache = 'force-no-store';
+
 export const dynamic = 'force-dynamic';
 
 // How a finished auction turned out. Mirrors the rules in /api/cron/end-auctions.

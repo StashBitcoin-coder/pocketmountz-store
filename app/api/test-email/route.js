@@ -1,6 +1,9 @@
 import { Resend } from 'resend';
 import { EMAIL_FROM, EMAIL_REPLY_TO } from '../../../lib/email';
 
+// Never reuse saved replies from the database, email or Shopify — always ask fresh.
+export const fetchCache = 'force-no-store';
+
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const dynamic = 'force-dynamic';

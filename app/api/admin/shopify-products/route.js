@@ -1,3 +1,6 @@
+
+// Never reuse saved replies from the database, email or Shopify — always ask fresh.
+export const fetchCache = 'force-no-store';
 const DOMAIN = 'qwgc1w-vx.myshopify.com';
 const TOKEN = '8cd7493b55b1de0d87a7fbdd991fae1a';
 const SECRET = process.env.ADMIN_SECRET;
