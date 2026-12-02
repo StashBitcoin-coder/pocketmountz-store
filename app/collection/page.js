@@ -2,6 +2,9 @@ import { shopify } from '../../lib/shopify';
 import Header from '../Header';
 import PageBackdrop from '../PageBackdrop';
 import Browse from '../Browse';
+import { getDb } from '../../lib/db';
+
+export const fetchCache = 'force-no-store';
 
 export const dynamic = 'force-dynamic';
 
@@ -59,12 +62,20 @@ export default async function Collection() {
       return Object.assign({}, c, { products: { edges: products.map(function (p) { return { node: p }; }) } });
     }));
   } catch (e) {}
+
+  // Live auctions, keyed by Shopify variant, so "View Auction" opens our auction page
+  let auctionByVariant = {};
+  try {
+    const rows = await getDb()`SELECT variant_id, product_handle FROM auctions WHERE status = 'active' AND ends_at > NOW()`;
+    rows.forEach(function (r) { if (r.variant_id) auctionByVariant[r.variant_id] = r.product_handle; });
+  } catch (e) {}
+
   return (
     <>
       <PageBackdrop />
       <Header />
       <div className="wrap collection-wrap">
-        <Browse collections={collections} />
+        <Browse collections={collections} auctionByVariant={auctionByVariant} />
       </div>
     </>
   );

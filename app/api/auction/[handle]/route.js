@@ -1,4 +1,5 @@
 import { getDb } from '../../../../lib/db';
+import { withShopHandle } from '../../../../lib/auctionLinks';
 
 // Never reuse saved replies from the database, email or Shopify — always ask fresh.
 export const fetchCache = 'force-no-store';
@@ -12,7 +13,7 @@ export async function GET(req, { params }) {
   try {
     const sql = getDb();
     const rows = await sql`
-      SELECT id, product_handle, product_title, image_url,
+      SELECT id, product_handle, product_title, variant_id, image_url,
         starting_bid, reserve_price, current_bid, bid_count, starts_at, ends_at, status,
         (SELECT json_agg(json_build_object(
             'id', b.id,
@@ -24,7 +25,8 @@ export async function GET(req, { params }) {
       FROM auctions WHERE product_handle = ${handle}
     `;
     if (!rows.length) return Response.json({ error: 'Auction not found' }, { status: 404 });
-    return Response.json(rows[0], {
+    // variant_id is swapped for the public Shopify product handle (for the image link)
+    return Response.json(await withShopHandle(rows[0]), {
       headers: { 'Cache-Control': 'no-store, no-cache, must-revalidate' },
     });
   } catch (e) {

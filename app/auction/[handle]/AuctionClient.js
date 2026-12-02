@@ -119,8 +119,13 @@ export default function AuctionClient({ auction: initial, onEnded }) {
           {auction.image_url
             ? (auction.image_url.includes('.mp4') || auction.image_url.includes('.mov') || auction.image_url.includes('.webm') || auction.image_url.includes('/videos/'))
               ? <video className="auction-img auction-video" src={auction.image_url} autoPlay loop muted playsInline controls />
-              : <img className="auction-img" src={auction.image_url} alt={auction.product_title} />
+              : auction.shop_handle
+                ? <a href={'/collection?piece=' + encodeURIComponent(auction.shop_handle)} title="View this piece in the collection"><img className="auction-img auction-img-link" src={auction.image_url} alt={auction.product_title} /></a>
+                : <img className="auction-img" src={auction.image_url} alt={auction.product_title} />
             : <div className="auction-img-ph">PM</div>}
+          {auction.shop_handle && (
+            <a className="auction-piece-link" href={'/collection?piece=' + encodeURIComponent(auction.shop_handle)}>View the piece →</a>
+          )}
         </div>
 
         <div className="auction-info-col">

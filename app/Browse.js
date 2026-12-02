@@ -11,7 +11,12 @@ function initials(name) {
   return name.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
 }
 
-export default function Browse({ collections }) {
+export default function Browse({ collections, auctionByVariant }) {
+  // Handle of the live auction for this product, if it's being auctioned right now
+  function liveAuctionFor(p) {
+    var v = p.variants && p.variants.edges[0] ? p.variants.edges[0].node.id : null;
+    return v && auctionByVariant ? auctionByVariant[v] || null : null;
+  }
   var { addToCart, loading: cartLoading } = useCart();
   const [artist, setArtist] = useState(null);
 
@@ -166,7 +171,7 @@ export default function Browse({ collections }) {
                     <div className="pfoot">
                       <span className="pp">{money(p.priceRange.minVariantPrice)}</span>
                       <span className={'btag' + (!p.availableForSale ? ' btag-sold' : '')}>
-                        {!p.availableForSale ? 'Sold' : p.tags.includes('sale:auction') ? 'Auction' : 'Buy Now'}
+                        {!p.availableForSale ? 'Sold' : (p.tags.includes('sale:auction') || liveAuctionFor(p)) ? 'Auction' : 'Buy Now'}
                       </span>
                     </div>
                   </div>
@@ -211,8 +216,8 @@ export default function Browse({ collections }) {
                 </div>
               )}
               {modal.availableForSale && (
-                modal.tags.includes('sale:auction')
-                  ? <a className="btn gold modal-btn" href={'https://qwgc1w-vx.myshopify.com/products/' + modal.handle} target="_blank" rel="noopener noreferrer">View Auction</a>
+                (modal.tags.includes('sale:auction') || liveAuctionFor(modal))
+                  ? <a className="btn gold modal-btn" href={liveAuctionFor(modal) ? '/auction/' + encodeURIComponent(liveAuctionFor(modal)) : '/auctions'}>View Auction</a>
                   : <button
                       className="btn gold modal-btn"
                       disabled={cartLoading}

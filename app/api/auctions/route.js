@@ -1,4 +1,5 @@
 import { getDb } from '../../../lib/db';
+import { withShopHandle } from '../../../lib/auctionLinks';
 
 // Never reuse saved replies from the database, email or Shopify — always ask fresh.
 export const fetchCache = 'force-no-store';
@@ -21,14 +22,15 @@ export async function GET() {
 
     // Live = marked active AND its end time hasn't passed yet.
     const auctions = await sql`
-      SELECT id, product_handle, product_title, image_url,
+      SELECT id, product_handle, product_title, variant_id, image_url,
         starting_bid, reserve_price, current_bid, bid_count, starts_at, ends_at, status
       FROM auctions
       WHERE status = 'active' AND ends_at > NOW()
       ORDER BY ends_at ASC
     `;
 
-    const result = multiMode ? auctions : auctions.slice(0, 1);
+    // variant_id is swapped for the public Shopify product handle (for the image link)
+    const result = await Promise.all((multiMode ? auctions : auctions.slice(0, 1)).map(withShopHandle));
 
     // Nothing live: send back the most recently finished auction instead.
     // Includes auctions whose time ran out but the cron job hasn't closed yet.
@@ -36,7 +38,7 @@ export async function GET() {
     let lastEnded = null;
     if (result.length === 0) {
       const rows = await sql`
-        SELECT id, product_handle, product_title, image_url,
+        SELECT id, product_handle, product_title, variant_id, image_url,
           starting_bid, reserve_price, current_bid, bid_count, starts_at, ends_at, status
         FROM auctions
         WHERE status IN ('ended', 'no_bids', 'reserve_not_met')
@@ -44,7 +46,7 @@ export async function GET() {
         ORDER BY ends_at DESC
         LIMIT 1
       `;
-      if (rows[0]) lastEnded = { ...rows[0], status: 'ended', outcome: outcomeOf(rows[0]) };
+      if (rows[0]) lastEnded = { ...(await withShopHandle(rows[0])), status: 'ended', outcome: outcomeOf(rows[0]) };
     }
 
     return Response.json({ auctions: result, last_ended: lastEnded, multi_mode: multiMode }, {

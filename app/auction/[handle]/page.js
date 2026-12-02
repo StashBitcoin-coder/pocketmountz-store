@@ -3,6 +3,7 @@ import Header from '../../Header';
 import PageBackdrop from '../../PageBackdrop';
 import AuctionClient from './AuctionClient';
 import { notFound } from 'next/navigation';
+import { withShopHandle } from '../../../lib/auctionLinks';
 
 // Never reuse saved replies from the database, email or Shopify — always ask fresh.
 export const fetchCache = 'force-no-store';
@@ -15,10 +16,11 @@ export default async function AuctionPage({ params }) {
   let handle = rawHandle;
   try { handle = decodeURIComponent(rawHandle); } catch (e) {}
   const sql = getDb();
-  // Public page: no winner name/email or variant — see /api/auction/[handle] for the same rule
-  const rows = await sql`SELECT id, product_handle, product_title, image_url, starting_bid, reserve_price, current_bid, bid_count, starts_at, ends_at, status FROM auctions WHERE product_handle = ${handle}`;
+  // Public page: no winner name/email — see /api/auction/[handle] for the same rule.
+  // variant_id is only used here to find the Shopify product link, then dropped.
+  const rows = await sql`SELECT id, product_handle, product_title, variant_id, image_url, starting_bid, reserve_price, current_bid, bid_count, starts_at, ends_at, status FROM auctions WHERE product_handle = ${handle}`;
   if (!rows.length) notFound();
-  const auction = rows[0];
+  const auction = await withShopHandle(rows[0]);
 
   return (
     <>

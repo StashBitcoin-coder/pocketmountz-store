@@ -503,3 +503,7 @@ body.lightmode .page-backdrop::after{background:rgba(242,240,235,.86);}
 .st-item:hover .st-arrow{color:#C8A44A;}
 @media(prefers-reduced-motion:reduce){.st-item{transition:none;}}
 @media(max-width:600px){.sold-ticker{height:28px;max-width:none;}.st-item{gap:6px;padding:0 9px;}.st-title{font-size:11px;}.st-price{font-size:12px;}.st-arrow{display:none;}}
+.auction-img-link{cursor:pointer;transition:opacity .15s;}
+.auction-img-link:hover{opacity:.9;}
+.auction-piece-link{display:block;text-align:center;margin-top:10px;font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);text-decoration:none;}
+.auction-piece-link:hover{text-decoration:underline;}
