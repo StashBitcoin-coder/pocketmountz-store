@@ -54,12 +54,20 @@ export async function POST(req) {
     // Mark code as used
     await sql`UPDATE email_verifications SET used = true WHERE id = ${verifications[0].id}`;
 
-    // Create $1 Shopify cart for registration deposit
-    const cartData = await sfetch(
-      `mutation cartCreate($lines:[CartLineInput!]!){cartCreate(input:{lines:$lines}){cart{id checkoutUrl}}}`,
-      { lines: [{ merchandiseId: REGISTRATION_VARIANT, quantity: 1 }] }
-    );
-    const checkoutUrl = cartData.cartCreate.cart.checkoutUrl.replace(/^https?:\/\/[^/]+/, `https://${DOMAIN}`);
+    // Create $1 Shopify cart for registration deposit. If Shopify can't make it
+    // (e.g. the deposit product is unavailable), the bid still goes through — no link.
+    let checkoutUrl = null;
+    try {
+      const cartData = await sfetch(
+        `mutation cartCreate($lines:[CartLineInput!]!){cartCreate(input:{lines:$lines}){cart{id checkoutUrl}}}`,
+        { lines: [{ merchandiseId: REGISTRATION_VARIANT, quantity: 1 }] }
+      );
+      const url = cartData?.cartCreate?.cart?.checkoutUrl;
+      if (url) checkoutUrl = url.replace(/^https?:\/\/[^/]+/, `https://${DOMAIN}`);
+      else console.error('Deposit cart not created:', JSON.stringify(cartData).slice(0, 300));
+    } catch (e) {
+      console.error('Deposit cart error:', e);
+    }
 
     // Insert bid
     const bids = await sql`

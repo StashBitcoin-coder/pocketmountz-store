@@ -65,6 +65,23 @@ export default function AuctionAdminClient() {
     setAuthed(true);
   }
 
+  // "Test invoice setup": makes a $1 test bill in Shopify, then deletes it
+  var [invoiceTest, setInvoiceTest] = useState('');
+  async function testInvoice() {
+    setInvoiceTest('Testing…');
+    try {
+      var res = await fetch('/api/admin/test-invoice', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ secret }),
+      });
+      var d = await res.json();
+      setInvoiceTest(d.success ? '✓ ' + d.message : '✗ ' + d.error);
+    } catch (e) {
+      setInvoiceTest('✗ Could not reach the site.');
+    }
+  }
+
   async function toggleMultiMode() {
     var next = !multiMode;
     setMultiMode(next);
@@ -255,6 +272,13 @@ export default function AuctionAdminClient() {
             <button className={'admin-toggle' + (multiMode ? ' on' : '')} onClick={toggleMultiMode}>
               <span className="admin-toggle-knob" />
             </button>
+          </div>
+          <div className="admin-setting-row">
+            <div>
+              <div className="admin-setting-label">Winner billing</div>
+              <div className="admin-setting-desc">{invoiceTest || 'Check that winners will be billed their exact winning bid.'}</div>
+            </div>
+            <button className="admin-btn" onClick={testInvoice}>Test invoice setup</button>
           </div>
           <h2 className="admin-heading" style={{marginTop:28}}>All Auctions</h2>
           {auctions.length === 0 && <p style={{color:'var(--text2)',fontSize:13}}>No auctions yet.</p>}

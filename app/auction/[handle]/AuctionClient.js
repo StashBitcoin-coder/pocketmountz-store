@@ -221,8 +221,14 @@ export default function AuctionClient({ auction: initial, onEnded }) {
                   <div className="auction-success">
                     <div className="auction-success-icon">✓</div>
                     <h3>Bid placed — {money(Number(amount))}!</h3>
-                    <p>Complete your $1 refundable deposit to lock in your bid. If you win, we'll email you a payment link for the full amount.</p>
-                    <a className="btn gold auction-submit" href={checkoutUrl} target="_blank" rel="noopener noreferrer">Pay $1 Deposit →</a>
+                    {checkoutUrl ? (
+                      <>
+                        <p>Complete your $1 refundable deposit to lock in your bid. If you win, we'll email you a payment link for the full amount.</p>
+                        <a className="btn gold auction-submit" href={checkoutUrl} target="_blank" rel="noopener noreferrer">Pay $1 Deposit →</a>
+                      </>
+                    ) : (
+                      <p>Your bid is in. If you win, we'll email you a payment link for the full amount.</p>
+                    )}
                   </div>
                 </div>
               )}
