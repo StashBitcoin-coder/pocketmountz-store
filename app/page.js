@@ -1,6 +1,7 @@
 import { shopify } from '../lib/shopify';
 import Header from './Header';
 import PageBackdrop from './PageBackdrop';
+import SignupForm from './SignupForm';
 
 export const dynamic = 'force-dynamic';
 
@@ -116,10 +117,7 @@ export default async function Home() {
       <footer>
         <div className="fbf">New drops, first.</div>
         <div className="fsub">Join the list for new releases and auctions.</div>
-        <form className="capture">
-          <input type="email" placeholder="your@email.com" aria-label="email" />
-          <button type="button">Get First Access</button>
-        </form>
+        <SignupForm source="home" />
         <div className="flinks">PocketMountz &nbsp;&middot;&nbsp; Real fine art, real artists &nbsp;&middot;&nbsp; Verify on-chain</div>
       </footer>
     </>

@@ -459,3 +459,34 @@ button.pcard{cursor:pointer;text-align:left;width:100%;font:inherit;padding:0;}
 .page-backdrop::after{content:'';position:absolute;inset:0;background:rgba(12,12,12,.78);}
 body.lightmode .page-backdrop{background-color:#F2F0EB;}
 body.lightmode .page-backdrop::after{background:rgba(242,240,235,.86);}
+
+/* Site footer (every page) */
+.site-footer{border-top:1px solid var(--rule);padding:36px 16px 28px;text-align:center;}
+.sf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin-bottom:22px;}
+.sf-links a{font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text2);text-decoration:none;}
+.sf-links a:hover{color:var(--gold);}
+.sf-socials{display:flex;justify-content:center;gap:12px;margin-bottom:22px;}
+.sf-social{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold2);background:radial-gradient(circle at 30% 30%,rgba(200,164,74,.25),transparent 70%);display:flex;align-items:center;justify-content:center;color:var(--gold);transition:border-color .15s,transform .15s;}
+.sf-social:hover{border-color:var(--gold);transform:translateY(-2px);}
+.sf-social svg{width:18px;height:18px;fill:currentColor;}
+.sf-copy{font-size:11px;color:var(--text2);letter-spacing:.05em;}
+
+/* Contact page */
+.contact-wrap{padding-top:14px;padding-bottom:64px;max-width:720px;}
+.contact-card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:16px;}
+.contact-types{display:flex;flex-wrap:wrap;gap:8px;}
+.contact-type{font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--rule);background:var(--panel2);color:var(--text2);border-radius:20px;padding:8px 15px;cursor:pointer;transition:all .15s;}
+.contact-type:hover{border-color:var(--gold2);color:var(--text);}
+.contact-type.active{border-color:var(--gold);color:var(--gold);background:rgba(200,164,74,.08);}
+.contact-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.auction-field textarea{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:11px 14px;color:var(--white);font-size:15px;font-family:var(--body);width:100%;outline:none;resize:vertical;}
+.contact-card .auction-field input,.contact-card .auction-field textarea{background:var(--panel2);}
+.auction-field textarea:focus{border-color:var(--gold);}
+.contact-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+.contact-sent{align-items:center;text-align:center;padding:40px 26px;}
+.contact-sent h3{font-family:var(--display);font-size:22px;font-weight:700;color:var(--white);}
+.contact-sent p{font-size:14px;color:var(--text2);}
+@media(max-width:600px){.contact-row{grid-template-columns:1fr;}.contact-card{padding:20px;}}
+.capture-done{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);}
+.capture-error{font-size:12.5px;color:#e05c5c;margin-top:10px;}
+.capture button:disabled{opacity:.6;cursor:default;}
