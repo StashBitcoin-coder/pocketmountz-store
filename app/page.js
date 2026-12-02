@@ -50,10 +50,10 @@ export default async function Home() {
               <div className="slabel">The Crown</div>
               <h2 className="crown-story-title">To Be Continued&hellip;</h2>
               <p className="crown-story">This photo is of the second PocketMountz piece ever inscribed on Bitcoin.</p>
-              <p className="crown-story">Made in collaboration with a small group of people who believed that somewhere along the way, collecting lost its soul by being traded off for market speculation.</p>
-              <p className="crown-story">This card is the proof of concept. A real object, made by a real artist, with its existence permanently sealed on the oldest blockchain in the world.</p>
-              <p className="crown-story">Not a certificate. Not a scan. The work itself. Proven.</p>
-              <p className="crown-story">Collecting was never supposed to be a speculative strategy. It was supposed to mean something. This is where that starts again.</p>
+              <p className="crown-story">Made with a small group of artists and collectors who believe a collectible should be able to prove what it is: who made it, when it was made, and that it&rsquo;s the real thing.</p>
+              <p className="crown-story">This card is the proof of concept. A real object, made by a real artist, with its origin permanently recorded on the oldest blockchain in the world.</p>
+              <p className="crown-story">Not a certificate that can be forged. Not a scan that can be copied. The work itself, verifiable by anyone, forever.</p>
+              <p className="crown-story">Collecting has always run on trust. Now that trust can be checked. This is where authentic collecting begins.</p>
               <a className="btn gold crown-btn" href="https://pocketmounts.com" target="_blank" rel="noopener noreferrer">Explore the Ordinal Vault</a>
             </div>
             <div className="crown-img-col">
