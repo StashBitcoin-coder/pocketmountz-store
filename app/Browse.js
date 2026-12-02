@@ -14,8 +14,18 @@ function initials(name) {
 export default function Browse({ collections, auctionByVariant }) {
   // Handle of the live auction for this product, if it's being auctioned right now
   function liveAuctionFor(p) {
-    var v = p.variants && p.variants.edges[0] ? p.variants.edges[0].node.id : null;
-    return v && auctionByVariant ? auctionByVariant[v] || null : null;
+    if (!auctionByVariant || !p.variants) return null;
+    for (var i = 0; i < p.variants.edges.length; i++) {
+      var h = auctionByVariant[p.variants.edges[i].node.id];
+      if (h) return h;
+    }
+    return null;
+  }
+  // The product's real options (e.g. "1/30"…"30/30"); empty for single-option products
+  function optionsOf(p) {
+    if (!p || !p.variants) return [];
+    var v = p.variants.edges.map(function (e) { return e.node; });
+    return v.length > 1 || (v[0] && v[0].title !== 'Default Title') ? v : [];
   }
   var { addToCart, loading: cartLoading } = useCart();
   const [artist, setArtist] = useState(null);
@@ -36,6 +46,17 @@ export default function Browse({ collections, auctionByVariant }) {
   const [status, setStatus] = useState('all');
   const [sale, setSale] = useState('all');
   const [modal, setModal] = useState(null);
+  // Which option (variant) is chosen in the popup — defaults to the first one still for sale
+  const [pick, setPick] = useState(null);
+  useEffect(function () {
+    if (!modal || !modal.variants) { setPick(null); return; }
+    var first = modal.variants.edges.map(function (e) { return e.node; })
+      .find(function (v) { return v.availableForSale !== false; });
+    setPick(first ? first.id : (modal.variants.edges[0] ? modal.variants.edges[0].node.id : null));
+  }, [modal]);
+  var picked = modal && modal.variants
+    ? (modal.variants.edges.map(function (e) { return e.node; }).find(function (v) { return v.id === pick; }) || null)
+    : null;
 
   const seen = new Set();
   const allProducts = [];
@@ -201,7 +222,29 @@ export default function Browse({ collections, auctionByVariant }) {
             </div>
             <div className="modal-info">
               <h2>{modal.title}</h2>
-              <div className="modal-price">{money(modal.priceRange.minVariantPrice)}</div>
+              <div className="modal-price">{money(picked && picked.price ? picked.price : modal.priceRange.minVariantPrice)}</div>
+              {modal.availableForSale && optionsOf(modal).length > 0 && !liveAuctionFor(modal) && !modal.tags.includes('sale:auction') && (
+                <div className="modal-options">
+                  <div className="modal-options-label">Choose your number{picked ? ': ' + picked.title : ''}</div>
+                  <div className="modal-options-grid" role="radiogroup" aria-label="Choose an option">
+                    {optionsOf(modal).map(function (v) {
+                      var soldOut = v.availableForSale === false;
+                      return (
+                        <button
+                          type="button"
+                          key={v.id}
+                          role="radio"
+                          aria-checked={pick === v.id}
+                          disabled={soldOut}
+                          title={soldOut ? v.title + ' — sold' : v.title}
+                          className={'modal-option' + (pick === v.id ? ' active' : '') + (soldOut ? ' sold' : '')}
+                          onClick={function () { setPick(v.id); }}
+                        >{v.title}</button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
               {modal.availableForSale
                 ? modal.description && <p className="modal-desc">{modal.description}</p>
                 : modal.tags.includes('tier:ordinal') && (
@@ -222,7 +265,8 @@ export default function Browse({ collections, auctionByVariant }) {
                       className="btn gold modal-btn"
                       disabled={cartLoading}
                       onClick={function () {
-                        var variantId = modal.variants && modal.variants.edges[0] ? modal.variants.edges[0].node.id : null;
+                        // the number chosen in the picker (or the only option)
+                        var variantId = pick || (modal.variants && modal.variants.edges[0] ? modal.variants.edges[0].node.id : null);
                         if (variantId) { addToCart(variantId); setModal(null); }
                       }}
                     >

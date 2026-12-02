@@ -26,6 +26,8 @@ var CART_FIELDS = `
       id quantity
       merchandise { ... on ProductVariant {
         id
+        title
+        price { amount currencyCode }
         product {
           title
           images(first: 1) { edges { node { url } } }

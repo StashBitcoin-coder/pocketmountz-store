@@ -9,7 +9,7 @@ export default function CartDrawer() {
   var { lines, itemCount, checkoutUrl, drawerOpen, setDrawerOpen, removeFromCart } = useCart();
 
   var subtotal = lines.reduce(function (sum, l) {
-    var amt = l.merchandise.product.priceRange.minVariantPrice.amount;
+    var amt = l.merchandise.price ? l.merchandise.price.amount : l.merchandise.product.priceRange.minVariantPrice.amount;
     return sum + Number(amt) * l.quantity;
   }, 0);
 
@@ -33,7 +33,9 @@ export default function CartDrawer() {
             lines.map(function (line) {
               var product = line.merchandise.product;
               var img = product.images.edges[0] ? product.images.edges[0].node.url : null;
-              var price = product.priceRange.minVariantPrice.amount;
+              var price = line.merchandise.price ? line.merchandise.price.amount : product.priceRange.minVariantPrice.amount;
+              // e.g. "7/30" — hidden for single-option products ("Default Title")
+              var variantName = line.merchandise.title && line.merchandise.title !== 'Default Title' ? line.merchandise.title : '';
               return (
                 <div className="cart-line" key={line.id}>
                   <div className="cart-line-img">
@@ -41,6 +43,7 @@ export default function CartDrawer() {
                   </div>
                   <div className="cart-line-info">
                     <div className="cart-line-title">{product.title}</div>
+                    {variantName && <div className="cart-line-variant">{variantName}</div>}
                     <div className="cart-line-price">{money(price)}</div>
                   </div>
                   <button className="cart-remove" onClick={function () { removeFromCart(line.id); }} title="Remove">✕</button>
