@@ -1,6 +1,6 @@
 import { getDb } from '../../../lib/db';
 import { Resend } from 'resend';
-import { EMAIL_FROM } from '../../../lib/email';
+import { EMAIL_FROM, EMAIL_REPLY_TO } from '../../../lib/email';
 import { DROP } from '../../../lib/dropConfig';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -44,6 +44,7 @@ export async function POST(req) {
       try {
         await resend.emails.send({
           from: EMAIL_FROM,
+          reply_to: EMAIL_REPLY_TO,
           to: w.email,
           subject: 'You won the ' + DROP.title + ' drop!',
           html: `

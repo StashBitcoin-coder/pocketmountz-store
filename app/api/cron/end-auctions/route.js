@@ -1,6 +1,6 @@
 import { getDb } from '../../../../lib/db';
 import { Resend } from 'resend';
-import { EMAIL_FROM } from '../../../../lib/email';
+import { EMAIL_FROM, EMAIL_REPLY_TO } from '../../../../lib/email';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const DOMAIN = 'qwgc1w-vx.myshopify.com';
@@ -56,6 +56,7 @@ export async function GET(req) {
         if (checkoutUrl) {
           await resend.emails.send({
             from: EMAIL_FROM,
+            reply_to: EMAIL_REPLY_TO,
             to: auction.current_winner_email,
             subject: `You won the auction for ${auction.product_title}!`,
             html: `

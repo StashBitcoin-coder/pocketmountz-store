@@ -4,7 +4,9 @@ export const dynamic = 'force-dynamic';
 
 // Hands the email to the coming-soon site's sign-up service (pocketmountz-site/api/subscribe.js),
 // which adds it to the Canvas Shopify customer list. One list for every sign-up.
-const SIGNUP_FORWARD_URL = process.env.SIGNUP_FORWARD_URL || 'https://www.pocketmountz.com/api/subscribe';
+// Uses the coming-soon project's permanent Vercel address (not pocketmountz.com), so this keeps
+// working after pocketmountz.com is moved to point at this store.
+const SIGNUP_FORWARD_URL = process.env.SIGNUP_FORWARD_URL || 'https://pocketmountz-site.vercel.app/api/subscribe';
 
 async function addToShopify(email) {
   const res = await fetch(SIGNUP_FORWARD_URL, {
