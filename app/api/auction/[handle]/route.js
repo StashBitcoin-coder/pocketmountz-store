@@ -2,15 +2,21 @@ import { getDb } from '../../../../lib/db';
 
 export const dynamic = 'force-dynamic';
 
+// PUBLIC endpoint — the auction page polls this. Only send what the page shows:
+// never bidder emails, max (auto-bid) amounts, or the winner's identity.
 export async function GET(req, { params }) {
   const { handle } = await params;
   try {
     const sql = getDb();
     const rows = await sql`
-      SELECT id, product_handle, product_title, variant_id, image_url,
-        starting_bid, reserve_price, current_bid, current_winner_email,
-        current_winner_name, bid_count, starts_at, ends_at, status, created_at,
-        (SELECT json_agg(b ORDER BY b.created_at DESC)
+      SELECT id, product_handle, product_title, image_url,
+        starting_bid, reserve_price, current_bid, bid_count, starts_at, ends_at, status,
+        (SELECT json_agg(json_build_object(
+            'id', b.id,
+            'bidder_name', split_part(b.bidder_name, ' ', 1),
+            'amount', b.amount,
+            'created_at', b.created_at
+          ) ORDER BY b.created_at DESC)
          FROM bids b WHERE b.auction_id = auctions.id AND b.verified = true) as bids
       FROM auctions WHERE product_handle = ${handle}
     `;
@@ -19,6 +25,7 @@ export async function GET(req, { params }) {
       headers: { 'Cache-Control': 'no-store, no-cache, must-revalidate' },
     });
   } catch (e) {
-    return Response.json({ error: e.message }, { status: 500 });
+    console.error('Auction lookup error:', e);
+    return Response.json({ error: 'Could not load auction' }, { status: 500 });
   }
 }
