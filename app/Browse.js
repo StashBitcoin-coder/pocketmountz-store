@@ -134,6 +134,7 @@ export default function Browse({ collections, auctionByVariant }) {
         </div>
       </div>
 
+      {(artist === null || artist === 'all') && (
       <div className="tier-strip">
         {TIERS.map(function (t, i) {
           return (
@@ -151,6 +152,7 @@ export default function Browse({ collections, auctionByVariant }) {
           );
         })}
       </div>
+      )}
 
       {artist !== null && artist !== 'all' && (function () {
         var col = collections.find(function (c) { return c.handle === artist; });
