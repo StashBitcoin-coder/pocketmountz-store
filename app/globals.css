@@ -245,8 +245,8 @@ button.pcard{cursor:pointer;text-align:left;width:100%;font:inherit;padding:0;}
 .drop-state-btn.on{border-color:var(--gold);color:var(--gold);background:#3a2d10;}
 .drop-hero{display:grid;grid-template-columns:1fr 440px;gap:48px;align-items:start;padding-bottom:48px;border-bottom:1px solid var(--rule);}
 .drop-eyebrow{font-family:var(--display);font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
-.drop-dot{width:7px;height:7px;border-radius:50%;background:var(--green, #3DBA78);box-shadow:0 0 6px var(--green, #3DBA78);flex-shrink:0;animation:blink 2s infinite;}
-.drop-dot.gold{background:var(--gold);box-shadow:0 0 6px var(--gold);}
+.drop-dot{width:13.3px;height:13.3px;border-radius:50%;background:var(--green, #3DBA78);box-shadow:0 0 11.4px var(--green, #3DBA78);flex-shrink:0;animation:blink 2s infinite;}
+.drop-dot.gold{background:var(--gold);box-shadow:0 0 11.4px var(--gold);}
 .drop-dot.dim{background:var(--text2);box-shadow:none;animation:none;}
 @keyframes blink{0%,100%{opacity:1;}50%{opacity:.4;}}
 .drop-title{font-family:var(--display);font-weight:800;font-size:clamp(1.2rem,3vw,2.04rem);color:var(--white);line-height:.95;letter-spacing:-.01em;margin-bottom:8px;}
