@@ -53,6 +53,7 @@ export default function Footer() {
         })}
       </div>
       <div className="sf-copy">&copy;2026 PocketMountz LLC</div>
+      <a className="sf-credit" href="http://www.photo-synthesis.com" target="_blank" rel="noopener noreferrer">made by: Photo-Synthesis</a>
     </footer>
   );
 }

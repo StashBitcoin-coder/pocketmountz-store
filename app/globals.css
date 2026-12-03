@@ -547,3 +547,6 @@ body.lightmode .page-backdrop::after{background:rgba(242,240,235,.86);}
 .auction-why p:last-child{margin-bottom:0;}
 .auction-why-title{font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);}
 .auction-why strong{color:var(--white);}
+.sf-credit{display:inline-block;margin-top:6px;font-size:9.35px;letter-spacing:.05em;color:var(--text2);text-decoration:none;transition:color .15s;}
+.sf-credit:hover{color:var(--gold);}
+.sf-credit svg{flex:none;}
