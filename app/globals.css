@@ -569,5 +569,5 @@ body.lightmode .page-backdrop::after{background:rgba(242,240,235,.86);}
 .drop-admin-price-note a{color:var(--gold);text-decoration:none;}
 .drop-entry-img.has-media{aspect-ratio:auto;background:#0d0c08;display:block;}
 .drop-entry-media-link{display:block;cursor:zoom-in;}
-.drop-entry-media{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;}
+.drop-entry-media{display:block;width:75%;height:auto;max-height:52vh;object-fit:contain;margin:0 auto;}
 .drop-piece-link{display:block;padding:12px 20px 0;}
