@@ -197,7 +197,11 @@ export default function AuctionClient({ auction: initial, onEnded }) {
                   <button className="btn gold auction-submit" onClick={sendCode} disabled={loading}>
                     {loading ? 'Sending code…' : 'Continue →'}
                   </button>
-                  <p className="auction-fine">A $1 refundable deposit is required to qualify your bid. You will be redirected to pay after verifying your email.</p>
+                  <div className="auction-why">
+                    <p className="auction-why-title">Back your bid with $1</p>
+                    <p>Optional, but it helps. After you bid, you can back it with a $1 card payment. It shows you're a real collector, not a bot. Fake bids drive up prices and waste everyone's time.</p>
+                    <p><strong>Win:</strong> your $1 comes off your final price.<br /><strong>Don't win:</strong> your $1 is refunded.</p>
+                  </div>
                 </div>
               )}
 
@@ -223,8 +227,8 @@ export default function AuctionClient({ auction: initial, onEnded }) {
                     <h3>Bid placed — {money(Number(amount))}!</h3>
                     {checkoutUrl ? (
                       <>
-                        <p>Complete your $1 refundable deposit to lock in your bid. If you win, we'll email you a payment link for the full amount.</p>
-                        <a className="btn gold auction-submit" href={checkoutUrl} target="_blank" rel="noopener noreferrer">Pay $1 Deposit →</a>
+                        <p>Your bid is in. Want to back it with $1? It shows you're a real collector. Win: your $1 comes off your final price. Don't win: your $1 is refunded.</p>
+                        <a className="btn gold auction-submit" href={checkoutUrl} target="_blank" rel="noopener noreferrer">Back My Bid With $1 →</a>
                       </>
                     ) : (
                       <p>Your bid is in. If you win, we'll email you a payment link for the full amount.</p>

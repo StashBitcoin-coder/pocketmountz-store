@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { useCart } from './CartContext';
+import { TIERS, tierOf, TierPill, TierDot } from './TierBadge';
 
 function money(p) {
   if (!p) return '';
@@ -75,7 +76,7 @@ export default function Browse({ collections, auctionByVariant }) {
       ? allProducts.slice()
       : allProducts.filter(function (p) { return p.collectionHandle === artist; });
 
-    if (tier !== 'all') shown = shown.filter(function (p) { return p.tags.includes('tier:' + tier); });
+    if (tier !== 'all') shown = shown.filter(function (p) { return (tierOf(p) || {}).key === tier; });
     if (status === 'for-sale') shown = shown.filter(function (p) { return p.availableForSale; });
     if (status === 'sold') shown = shown.filter(function (p) { return !p.availableForSale; });
     // sale filter only meaningful when not filtering for sold
@@ -133,6 +134,24 @@ export default function Browse({ collections, auctionByVariant }) {
         </div>
       </div>
 
+      <div className="tier-strip">
+        {TIERS.map(function (t, i) {
+          return (
+            <button
+              type="button"
+              key={t.key}
+              className={'tier-box' + (tier === t.key ? ' active' : '')}
+              onClick={function () { if (artist === null) setArtist('all'); setTier(tier === t.key ? 'all' : t.key); }}
+              title={tier === t.key ? 'Show all editions' : 'Show only ' + t.label}
+            >
+              {i > 0 && <span className="tier-plus" aria-hidden="true">+</span>}
+              <TierPill tier={t} />
+              <span className="tier-line">{t.line}</span>
+            </button>
+          );
+        })}
+      </div>
+
       {artist !== null && artist !== 'all' && (function () {
         var col = collections.find(function (c) { return c.handle === artist; });
         if (!col) return null;
@@ -155,10 +174,10 @@ export default function Browse({ collections, auctionByVariant }) {
           <div className="controls">
             <div className="sel">
               <select value={tier} onChange={function (e) { setTier(e.target.value); }}>
-                <option value="all">All Tiers</option>
-                <option value="plain">Plain</option>
-                <option value="ordinal">Ordinal</option>
-                <option value="signed">Signed</option>
+                <option value="all">All Editions</option>
+                <option value="plain">Raw</option>
+                <option value="ordinal">RWA</option>
+                <option value="signed">Scripted</option>
               </select>
             </div>
             <div className="sel">
@@ -186,6 +205,7 @@ export default function Browse({ collections, auctionByVariant }) {
                   <div className="pimg">
                     {img ? <img src={img} alt={p.title} /> : <span className="ph">PM</span>}
                     {!p.availableForSale && <div className="sold-badge">SOLD</div>}
+                    <TierDot tier={tierOf(p)} />
                   </div>
                   <div className="pm">
                     <div className="pt">{p.title}</div>
@@ -219,6 +239,7 @@ export default function Browse({ collections, auctionByVariant }) {
                 : <span className="ph">PM</span>
               }
               {!modal.availableForSale && <div className="modal-sold-banner">SOLD</div>}
+              {tierOf(modal) && <div className="modal-tier"><TierPill tier={tierOf(modal)} /></div>}
             </div>
             <div className="modal-info">
               <h2>{modal.title}</h2>
@@ -251,9 +272,9 @@ export default function Browse({ collections, auctionByVariant }) {
                     <a className="modal-vault-link" href="https://pocketmounts.com" target="_blank" rel="noopener noreferrer">View on the Ordinal Vault →</a>
                   )
               }
-              {modal.tags.length > 0 && (
+              {modal.tags.filter(function (t) { return t.indexOf('tier:') !== 0; }).length > 0 && (
                 <div className="modal-tags">
-                  {modal.tags.map(function (t) {
+                  {modal.tags.filter(function (t) { return t.indexOf('tier:') !== 0; }).map(function (t) {
                     return <span className="modal-tag" key={t}>{t.replace(':', ' · ')}</span>;
                   })}
                 </div>
