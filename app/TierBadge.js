@@ -1,9 +1,9 @@
 // Edition labels. Shopify tags stay tier:plain / tier:ordinal / tier:signed;
 // customers see them as RAW / RWA / SCRIPTED.
 export const TIERS = [
-  { key: 'plain', label: 'RAW', btc: false, line: 'The PocketMountz piece.' },
+  { key: 'plain', label: 'RAW', btc: false, line: 'RAW: the PocketMountz piece.' },
   { key: 'ordinal', label: 'RWA', btc: true, line: 'Real World Asset: the piece, embedded with a Bitcoin Ordinal Inscription.' },
-  { key: 'signed', label: 'SCRIPTED', btc: true, line: 'Autographed and embedded with a Bitcoin Ordinal Inscription.' },
+  { key: 'signed', label: 'SCRIPTED', btc: true, line: 'Scripted: the piece AUTOGRAPHED and embedded with a Bitcoin Ordinal Inscription.' },
 ];
 
 export function tierOf(p) {
