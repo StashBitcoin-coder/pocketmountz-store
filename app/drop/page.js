@@ -1,15 +1,20 @@
 import Header from '../Header';
 import PageBackdrop from '../PageBackdrop';
 import DropClient from './DropClient';
-import { DROP } from '../../lib/dropConfig';
+import { getCurrentDrop } from '../../lib/drops';
 
-export default function DropPage() {
+export const fetchCache = 'force-no-store';
+export const dynamic = 'force-dynamic';
+
+export default async function DropPage() {
+  let drop = null;
+  try { drop = await getCurrentDrop(); } catch (e) {}
   return (
     <>
       <PageBackdrop />
       <Header />
       <div className="wrap drop-page">
-        <DropClient drop={DROP} />
+        <DropClient drop={drop} />
       </div>
     </>
   );

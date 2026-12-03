@@ -2,6 +2,7 @@ import { shopify } from '../lib/shopify';
 import Header from './Header';
 import PageBackdrop from './PageBackdrop';
 import SignupForm from './SignupForm';
+import { dropProductHandles } from '../lib/drops';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,6 +28,10 @@ export default async function Home() {
       }
     }`);
     products = d.products.edges.map(function (e) { return e.node; });
+    try {
+      const hidden = await dropProductHandles();
+      products = products.filter(function (p) { return !hidden.has(p.handle); });
+    } catch (e) {}
     artists = d.collections.edges.map(function (e) { return e.node; });
   } catch (e) {}
 

@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 
 // "View the piece" popup used on auction pages — same look as the Collection popup,
 // opens in place (no page change). Loads the piece from /api/piece/<shopify handle>.
-export default function PieceModal({ handle, onClose }) {
+export default function PieceModal({ handle, onClose, backLabel }) {
   var [piece, setPiece] = useState(null);
   var [error, setError] = useState('');
 
@@ -46,7 +46,7 @@ export default function PieceModal({ handle, onClose }) {
                   })}
                 </div>
               )}
-              <button className="btn gold modal-btn" onClick={onClose}>Back to the auction</button>
+              <button className="btn gold modal-btn" onClick={onClose}>{backLabel || 'Back to the auction'}</button>
             </>
           )}
         </div>

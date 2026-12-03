@@ -3,6 +3,7 @@ import Header from '../Header';
 import PageBackdrop from '../PageBackdrop';
 import Browse from '../Browse';
 import { getDb } from '../../lib/db';
+import { dropProductHandles } from '../../lib/drops';
 
 export const fetchCache = 'force-no-store';
 
@@ -57,8 +58,11 @@ export default async function Collection() {
       var bo = b.metafield ? parseInt(b.metafield.value) : 999;
       return ao - bo;
     });
+    var hidden = new Set();
+    try { hidden = await dropProductHandles(); } catch (e) {}
     collections = await Promise.all(collections.map(async function (c) {
-      var products = await fetchAllProducts(c.handle);
+      // products on the Drop page are hidden here until the drop is switched off
+      var products = (await fetchAllProducts(c.handle)).filter(function (p) { return !hidden.has(p.handle); });
       return Object.assign({}, c, { products: { edges: products.map(function (p) { return { node: p }; }) } });
     }));
   } catch (e) {}
