@@ -3,7 +3,7 @@
 export const TIERS = [
   { key: 'plain', label: 'RAW', btc: false, line: 'The PocketMountz piece.' },
   { key: 'ordinal', label: 'RWA', btc: true, line: 'Real World Asset: the piece, embedded with a Bitcoin Ordinal Inscription.' },
-  { key: 'signed', label: 'SCRIPTED', btc: true, line: 'Autographed and inscribed. The rarest.' },
+  { key: 'signed', label: 'SCRIPTED', btc: true, line: 'Autographed and embedded with a Bitcoin Ordinal Inscription.' },
 ];
 
 export function tierOf(p) {
