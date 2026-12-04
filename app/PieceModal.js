@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import { tierOf, TierPill } from './TierBadge';
 
 // "View the piece" popup used on auction pages — same look as the Collection popup,
 // opens in place (no page change). Loads the piece from /api/piece/<shopify handle>.
@@ -28,6 +29,7 @@ export default function PieceModal({ handle, onClose, backLabel }) {
         <button className="modal-close" onClick={onClose} aria-label="Close">✕</button>
         <div className="modal-img">
           {img ? <img src={img} alt={piece.title} /> : <span className="ph">PM</span>}
+          {piece && <div className="modal-tier"><TierPill tier={tierOf(piece)} /></div>}
         </div>
         <div className="modal-info">
           {!piece && !error && <p className="modal-desc">Loading…</p>}
@@ -39,9 +41,9 @@ export default function PieceModal({ handle, onClose, backLabel }) {
               {piece.tags.includes('tier:ordinal') && (
                 <a className="modal-vault-link" href="https://pocketmounts.com" target="_blank" rel="noopener noreferrer">View on the Ordinal Vault →</a>
               )}
-              {piece.tags.length > 0 && (
+              {piece.tags.filter(function (t) { return t.indexOf('tier:') !== 0; }).length > 0 && (
                 <div className="modal-tags">
-                  {piece.tags.map(function (t) {
+                  {piece.tags.filter(function (t) { return t.indexOf('tier:') !== 0; }).map(function (t) {
                     return <span className="modal-tag" key={t}>{t.replace(':', ' · ')}</span>;
                   })}
                 </div>
