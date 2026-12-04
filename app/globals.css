@@ -172,7 +172,7 @@ button.pcard{cursor:pointer;text-align:left;width:100%;font:inherit;padding:0;}
 .artist-header-name{font-family:var(--display);font-weight:700;font-size:1.2rem;color:var(--white);margin-bottom:6px;}
 .artist-bio{font-size:14px;color:var(--text);line-height:1.75;margin:0;}
 @media(max-width:480px){.artist-header{flex-direction:column;align-items:flex-start;gap:10px;}.artist-header-img{width:76px;height:76px;}.artist-header-name{margin-top:2px;}.artist-header-text{text-align:left;}}
-.empty-state{padding:56px 0;text-align:center;color:var(--text2);font-size:14px;}
+.empty-state{padding:6px 0 4px;text-align:center;color:var(--text2);font-size:14px;}
 .empty-state strong{color:var(--gold);}
 .pcard .pimg{position:relative;}
 .sold-badge{position:absolute;inset:0;background:rgba(0,0,0,.58);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:1rem;letter-spacing:.2em;color:#fff;}
@@ -578,3 +578,22 @@ body.lightmode .page-backdrop::after{background:rgba(242,240,235,.86);}
   .drop-entry-card{order:1;margin-top:22px;width:100%;}
   .drop-how{order:2;}
 }
+
+/* ── Collection: How It's Made ── */
+.made{margin-top:28px;padding-top:24px;border-top:1px solid var(--rule);}
+.made-title{font-family:var(--display);font-weight:800;font-size:clamp(1.1rem,3vw,1.62rem);color:var(--white);line-height:1.1;margin:0 0 10px;}
+.made-intro{font-size:14.5px;line-height:1.7;color:var(--text);max-width:640px;margin:0 0 22px;}
+.made-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.made-step{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;}
+.made-step p{font-size:13.5px;line-height:1.55;color:var(--text);margin:0;}
+.made-num{font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.made-note{margin:18px 0 0;font-size:13.5px;line-height:1.65;color:var(--text);border-left:3px solid var(--gold);padding-left:14px;max-width:720px;}
+.made-note strong{color:var(--gold);}
+@media(max-width:860px){.made-steps{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.made-steps{grid-template-columns:1fr;}}
+.made-sub{font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--white);margin:34px 0 8px;}
+.made-sub span{color:var(--gold);}
+.made-steps-2{grid-template-columns:repeat(2,1fr);}
+@media(max-width:480px){.made-steps-2{grid-template-columns:1fr;}}
+.made-title span{color:var(--gold);}
+.made-intro strong{color:var(--white);}

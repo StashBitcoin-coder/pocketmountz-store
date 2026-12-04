@@ -134,6 +134,12 @@ export default function Browse({ collections, auctionByVariant }) {
         </div>
       </div>
 
+      {artist === null && (
+        <div className="empty-state">
+          <p>Select an artist or <strong>All</strong> to browse the collection.</p>
+        </div>
+      )}
+
       {(artist === null || artist === 'all') && (
       <div className="tier-strip">
         {TIERS.map(function (t, i) {
@@ -225,11 +231,48 @@ export default function Browse({ collections, auctionByVariant }) {
         </>
       )}
 
-      {artist === null && (
-        <div className="empty-state">
-          <p>Select an artist or <strong>All</strong> to browse the collection.</p>
+      {/* How every piece is made — facts from the About page ("The Work") */}
+      <section className="made">
+        <p className="eyebrow">How It&rsquo;s Made</p>
+        <h2 className="made-title">Every piece starts <span>RAW</span>.</h2>
+        <p className="made-intro">
+          <strong>Every PocketMountz is made this way first</strong>, whether it ends up RAW, RWA or SCRIPTED.
+          Built, not printed: these aren&rsquo;t posters. Each one is a hand-finished fine art object, made with real
+          artists and built to last. The result holds up under a loupe.
+        </p>
+        <div className="made-steps">
+          {[
+            { t: 'Archival Ink', b: 'The artwork is reproduced in archival pigmented ink on metallic pearl paper.' },
+            { t: 'Museum Glass', b: 'The print is face-mounted to museum glass.' },
+            { t: 'Cotton Backing', b: 'Backed with duck-woven cotton watercolor paper.' },
+            { t: 'Diamond Edge', b: 'Finished by hand with a diamond edge.' },
+          ].map(function (s, i) {
+            return (
+              <div className="made-step" key={s.t}>
+                <div className="made-num">0{i + 1} — {s.t}</div>
+                <p>{s.b}</p>
+              </div>
+            );
+          })}
         </div>
-      )}
+        <h3 className="made-sub">Inside every <span>RWA</span> and <span>SCRIPTED</span> piece</h3>
+        <p className="made-intro" style={{ marginBottom: 16 }}>
+          On top of everything above, these pieces are embedded with a Bitcoin Ordinal Inscription: a permanent, public, on-chain record of the
+          piece that anyone can verify. Two things sealed inside the piece connect the object to that record.
+        </p>
+        <div className="made-steps made-steps-2">
+          <div className="made-step">
+            <div className="made-num">NFC Tag</div>
+            <p>An archival, library-grade NFC tag, built to last for centuries, like the piece itself. Tap it with
+              your phone and it opens the piece&rsquo;s actual Ordinal Inscription on-chain.</p>
+          </div>
+          <div className="made-step">
+            <div className="made-num">SeedPod</div>
+            <p>The SeedPod holds the seed phrase to the Bitcoin wallet that holds the inscription, sealed inside the
+              piece. The art and the keys to its on-chain record travel together.</p>
+          </div>
+        </div>
+      </section>
 
       {modal && (
         <div className="modal-overlay" onClick={function () { setModal(null); }}>
