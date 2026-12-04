@@ -57,7 +57,7 @@ export default function AboutContent({ artists }) {
                 <div className="about-detail-label">The Work</div>
                 <div className="about-detail-title">Every piece is built, not printed.</div>
                 <div className="about-detail-body">
-                  <p>These aren&rsquo;t posters. Each PocketMountz is a hand-finished fine art object &mdash; archival pigmented ink on metallic pearl paper, face-mounted to museum glass, backed with duck-woven cotton watercolor paper, and finished with a diamond edge. The result holds up under a loupe.</p>
+                  <p>Each PocketMountz is a hand-finished fine art object &mdash; archival pigmented ink on metallic pearl paper, face-mounted to museum glass, backed with duck-woven cotton watercolor paper, and finished with a diamond edge. The result holds up under a loupe.</p>
                   <p>Everything is a reproduction of original licensed artwork. No digital file is the product &mdash; the physical object is.</p>
                   <div className="about-mat-callout">Archival Pigmented Ink &middot; Metallic Pearl Paper &middot; Museum Glass Face-Mount &middot; Duck-Woven Cotton Watercolor Backs And Select Foil Chase Backs &middot; Diamond Edge Finish</div>
                 </div>

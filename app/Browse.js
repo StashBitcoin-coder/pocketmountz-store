@@ -237,7 +237,7 @@ export default function Browse({ collections, auctionByVariant }) {
         <h2 className="made-title">Every piece starts <span>RAW</span>.</h2>
         <p className="made-intro">
           <strong>Every PocketMountz is made this way first</strong>, whether it ends up RAW, RWA or SCRIPTED.
-          Built, not printed: these aren&rsquo;t posters. Each one is a hand-finished fine art object, made with real
+          Built, not printed. Each one is a hand-finished fine art object, made with real
           artists and built to last. The result holds up under a loupe.
         </p>
         <div className="made-steps">
