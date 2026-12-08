@@ -6,6 +6,11 @@ import { dropProductHandles } from '../lib/drops';
 
 export const dynamic = 'force-dynamic';
 
+function wasPrice(p) {
+  var was = p.compareAtPriceRange && p.compareAtPriceRange.maxVariantPrice;
+  return was && Number(was.amount) > Number(p.priceRange.minVariantPrice.amount) ? was : null;
+}
+
 function money(p) {
   if (!p) return '';
   try { return '$' + Math.round(Number(p.amount)).toLocaleString(); } catch (e) { return ''; }
@@ -24,7 +29,7 @@ export default async function Home() {
         edges { node { title handle image { url } } }
       }
       products(first: 250) {
-        edges { node { title handle priceRange { minVariantPrice { amount currencyCode } } images(first:1){ edges { node { url } } } } }
+        edges { node { title handle priceRange { minVariantPrice { amount currencyCode } } compareAtPriceRange { maxVariantPrice { amount currencyCode } } images(first:1){ edges { node { url } } } } }
       }
     }`);
     products = d.products.edges.map(function (e) { return e.node; });
@@ -107,7 +112,7 @@ export default async function Home() {
                     <div className="pimg">{img ? <img src={img} alt={p.title} /> : <span className="ph">PM</span>}</div>
                     <div className="pm">
                       <div className="pt">{p.title}</div>
-                      <div className="pp">{money(p.priceRange.minVariantPrice)}</div>
+                      <div className="pp">{wasPrice(p) && <s className="pp-was">{money(wasPrice(p))}</s>}{money(p.priceRange.minVariantPrice)}</div>
                     </div>
                   </a>
                 );

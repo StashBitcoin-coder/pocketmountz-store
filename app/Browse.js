@@ -3,6 +3,13 @@ import { useState, useEffect } from 'react';
 import { useCart } from './CartContext';
 import { TIERS, tierOf, TierPill, TierDot } from './TierBadge';
 
+// Shopify "compare at" price, only when it's higher than what the piece sells for
+function wasPrice(p, variant) {
+  var now = variant && variant.price ? variant.price : p.priceRange.minVariantPrice;
+  var was = variant ? variant.compareAtPrice : (p.compareAtPriceRange && p.compareAtPriceRange.maxVariantPrice);
+  return was && now && Number(was.amount) > Number(now.amount) ? was : null;
+}
+
 function money(p) {
   if (!p) return '';
   try { return '$' + Math.round(Number(p.amount)).toLocaleString(); } catch (e) { return ''; }
@@ -218,7 +225,7 @@ export default function Browse({ collections, auctionByVariant }) {
                   <div className="pm">
                     <div className="pt">{p.title}</div>
                     <div className="pfoot">
-                      <span className="pp">{money(p.priceRange.minVariantPrice)}</span>
+                      <span className="pp">{wasPrice(p) && <s className="pp-was">{money(wasPrice(p))}</s>}{money(p.priceRange.minVariantPrice)}</span>
                       <span className={'btag' + (!p.availableForSale ? ' btag-sold' : '')}>
                         {!p.availableForSale ? 'Sold' : (p.tags.includes('sale:auction') || liveAuctionFor(p)) ? 'Auction' : 'Buy Now'}
                       </span>
@@ -288,7 +295,7 @@ export default function Browse({ collections, auctionByVariant }) {
             </div>
             <div className="modal-info">
               <h2>{modal.title}</h2>
-              <div className="modal-price">{money(picked && picked.price ? picked.price : modal.priceRange.minVariantPrice)}</div>
+              <div className="modal-price">{wasPrice(modal, picked) && <s className="pp-was">{money(wasPrice(modal, picked))}</s>}{money(picked && picked.price ? picked.price : modal.priceRange.minVariantPrice)}</div>
               {modal.availableForSale && optionsOf(modal).length > 0 && !liveAuctionFor(modal) && !modal.tags.includes('sale:auction') && (
                 <div className="modal-options">
                   <div className="modal-options-label">Choose your number{picked ? ': ' + picked.title : ''}</div>

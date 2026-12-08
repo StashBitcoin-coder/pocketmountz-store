@@ -214,8 +214,9 @@ export default function DropClient({ drop }) {
                 <div className="drop-price-note">{drop.shop_price_max > drop.shop_price ? 'Depends on your edition number · only winners buy' : 'Per piece · only winners buy'}</div>
               </div>
             )}
-            {drop.price != null && (
-              <div className="drop-normal-price">Normally priced at: <span>{money(drop.price)}</span></div>
+            {/* "Normally priced at": the admin's number if typed in, otherwise Shopify's compare-at price */}
+            {(drop.price != null || drop.shop_compare) && (
+              <div className="drop-normal-price">Normally priced at: <s className="pp-was">{money(drop.price != null ? drop.price : drop.shop_compare)}</s></div>
             )}
 
             {phase === 'upcoming' && (

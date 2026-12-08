@@ -23,8 +23,9 @@ async function fetchAllProducts(collectionHandle) {
             node {
               title handle description tags availableForSale createdAt
               priceRange { minVariantPrice { amount currencyCode } }
+              compareAtPriceRange { maxVariantPrice { amount currencyCode } }
               images(first: 1) { edges { node { url } } }
-              variants(first: 100) { edges { node { id title availableForSale price { amount currencyCode } } } }
+              variants(first: 100) { edges { node { id title availableForSale price { amount currencyCode } compareAtPrice { amount currencyCode } } } }
             }
           }
         }

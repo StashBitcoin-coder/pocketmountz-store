@@ -600,3 +600,6 @@ body.lightmode .page-backdrop::after{background:rgba(242,240,235,.86);}
 @media(max-width:480px){.made-steps-2{grid-template-columns:1fr;}}
 .made-title span{color:var(--gold);}
 .made-intro strong{color:var(--white);}
+
+/* Shopify compare-at price, crossed out before the real price */
+.pp-was{color:var(--text2);font-weight:400;opacity:.75;margin-right:7px;text-decoration-thickness:1px;}
