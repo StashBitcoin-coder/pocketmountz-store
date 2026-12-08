@@ -154,7 +154,7 @@ export default function DropClient({ drop }) {
             <div className="drop-how-grid">
               {[
                 { t: 'Enter', b: 'Add your name and email while entry is open. We email you a code to confirm it’s really you.' },
-                { t: 'Draw', b: (drop.edition ? drop.edition + ' winners' : 'Winners') + ' picked at random after entry closes. Each winner gets a random edition number.' },
+                { t: 'Draw', b: (drop.edition ? drop.edition + ' winners' : 'Winners') + ' picked at random after entry closes. Each winner gets a random variant holographic back that is a 1/1 edition.' },
                 { t: 'Buy', b: 'Winners get an email with a checkout link for their numbered piece. 48 hours to complete it.' },
                 { t: 'Ships', b: 'Your numbered piece ships after payment, with tracking.' },
               ].map(function (c, i) {
@@ -311,7 +311,7 @@ export default function DropClient({ drop }) {
         <ul className="drop-rules-list">
           <li>One entry per person. Duplicate entries don’t count.</li>
           <li>{drop.entry_fee ? 'Entry includes an optional $1 registration.' : 'Entering is free. You only pay if you’re drawn.'}</li>
-          <li>Winners are picked at random after entry closes. Each winner gets a random edition number.</li>
+          <li>Winners are picked at random after entry closes. Each winner gets a random variant holographic back that is a 1/1 edition.</li>
           <li>Winners get an email with a checkout link. Payment is due within 48 hours; unclaimed pieces may be offered to other entrants.</li>
           <li>All sales are final. PocketMountz ships within 7 business days of payment.</li>
         </ul>
