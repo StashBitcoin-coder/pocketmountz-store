@@ -42,6 +42,9 @@ export async function POST(req) {
     const auctions = await sql`SELECT * FROM auctions WHERE id = ${auction_id} AND status = 'active'`;
     if (!auctions.length) return Response.json({ error: 'Auction not found or ended' }, { status: 404 });
     const auction = auctions[0];
+    if (auction.starts_at && new Date(auction.starts_at) > new Date()) {
+      return Response.json({ error: "Bidding hasn't opened yet." }, { status: 400 });
+    }
 
     // Validate bid amount
     const minBid = Number(auction.current_bid) === 0

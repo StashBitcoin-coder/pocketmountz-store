@@ -54,10 +54,11 @@ export default function AuctionsClient() {
 
   var featured = auctions[0];
   var rest = auctions.slice(1);
+  var featuredUpcoming = featured.starts_at && new Date(featured.starts_at) > new Date();
 
   return (
     <div className="auctions-page">
-      <Header eyebrow={featuredEnded ? 'Auction Ended' : 'Live Now'} />
+      <Header eyebrow={featuredEnded ? 'Auction Ended' : featuredUpcoming ? 'Coming Up' : 'Live Now'} />
       <AuctionClient auction={featured} onEnded={function () { setFeaturedEnded(true); }} />
       {rest.length > 0 && (
         <div className="auctions-more">

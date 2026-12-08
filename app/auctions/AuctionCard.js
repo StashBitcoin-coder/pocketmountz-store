@@ -31,6 +31,7 @@ function MiniTimer({ endsAt }) {
 export default function AuctionCard({ auction }) {
   var isVideo = isVideoUrl(auction.image_url);
   var currentBid = Number(auction.current_bid) > 0 ? auction.current_bid : auction.starting_bid;
+  var upcoming = auction.starts_at && new Date(auction.starts_at) > new Date();
 
   return (
     <Link href={'/auction/' + encodeURIComponent(auction.product_handle)} className="auction-card">
@@ -49,8 +50,8 @@ export default function AuctionCard({ auction }) {
             <div className="auction-card-val">{money(currentBid)}</div>
           </div>
           <div style={{textAlign:'right'}}>
-            <div className="auction-card-label">Time Left</div>
-            <div className="auction-card-val"><MiniTimer endsAt={auction.ends_at} /></div>
+            <div className="auction-card-label">{upcoming ? 'Starts In' : 'Time Left'}</div>
+            <div className="auction-card-val"><MiniTimer endsAt={upcoming ? auction.starts_at : auction.ends_at} /></div>
           </div>
         </div>
         <div className="auction-card-bids">{auction.bid_count} bid{auction.bid_count !== 1 ? 's' : ''}</div>

@@ -51,6 +51,11 @@ export default function AuctionClient({ auction: initial, onEnded }) {
   var [error, setError] = useState('');
   var [checkoutUrl, setCheckoutUrl] = useState('');
   var [ended, setEnded] = useState(auction.status !== 'active');
+  // Scheduled for later: show "Starts In" and keep bidding closed until the start time
+  var [notStarted, setNotStarted] = useState(!!auction.starts_at && new Date(auction.starts_at) > new Date());
+  var startsLabel = auction.starts_at
+    ? new Date(auction.starts_at).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })
+    : '';
 
   var minBid = Number(auction.current_bid) === 0
     ? Number(auction.starting_bid)
@@ -141,7 +146,7 @@ export default function AuctionClient({ auction: initial, onEnded }) {
         {showPiece && <PieceModal handle={auction.shop_handle} onClose={closePiece} />}
 
         <div className="auction-info-col">
-          <p className="eyebrow">{ended ? 'Auction Ended' : 'Live Auction'}</p>
+          <p className="eyebrow">{ended ? 'Auction Ended' : notStarted ? 'Upcoming Auction' : 'Live Auction'}</p>
           <h1 className="auction-title">{auction.product_title}</h1>
 
           {!ended && auction.reserve_price && Number(auction.current_bid) < Number(auction.reserve_price) && (
@@ -150,15 +155,17 @@ export default function AuctionClient({ auction: initial, onEnded }) {
 
           <div className="auction-stats">
             <div className="auction-stat">
-              <div className="auction-stat-label">{ended ? 'Final Bid' : 'Current Bid'}</div>
+              <div className="auction-stat-label">{ended ? 'Final Bid' : notStarted ? 'Starting Bid' : 'Current Bid'}</div>
               <div className="auction-stat-val">{Number(auction.current_bid) > 0 ? money(auction.current_bid) : money(auction.starting_bid)}</div>
             </div>
             <div className="auction-stat time-left">
-              <div className="auction-stat-label">{ended ? 'Ended' : 'Time Left'}</div>
+              <div className="auction-stat-label">{ended ? 'Ended' : notStarted ? 'Starts In' : 'Time Left'}</div>
               <div className="auction-stat-val">
                 {ended
                   ? <span className="auction-timer">Closed</span>
-                  : <Countdown endsAt={auction.ends_at} onEnd={function () { setEnded(true); if (onEnded) onEnded(); }} />}
+                  : notStarted
+                    ? <Countdown key="start" endsAt={auction.starts_at} onEnd={function () { setNotStarted(false); }} />
+                    : <Countdown key="end" endsAt={auction.ends_at} onEnd={function () { setEnded(true); if (onEnded) onEnded(); }} />}
               </div>
             </div>
             <div className="auction-stat">
@@ -167,7 +174,14 @@ export default function AuctionClient({ auction: initial, onEnded }) {
             </div>
           </div>
 
-          {!ended && (
+          {!ended && notStarted && (
+            <div className="auction-ended-banner">
+              <strong>Bidding Opens Soon</strong>
+              <p suppressHydrationWarning>Bidding opens {startsLabel}.</p>
+            </div>
+          )}
+
+          {!ended && !notStarted && (
             <div className="auction-form-wrap">
               {step === 'bid' && (
                 <div className="auction-form">

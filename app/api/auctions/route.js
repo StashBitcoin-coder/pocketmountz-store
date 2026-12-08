@@ -26,7 +26,7 @@ export async function GET() {
         starting_bid, reserve_price, current_bid, bid_count, starts_at, ends_at, status
       FROM auctions
       WHERE status = 'active' AND ends_at > NOW()
-      ORDER BY ends_at ASC
+      ORDER BY (starts_at > NOW()) ASC, ends_at ASC
     `;
 
     // variant_id is swapped for the public Shopify product handle (for the image link)
