@@ -571,11 +571,14 @@ body.lightmode .page-backdrop::after{background:rgba(242,240,235,.86);}
 .drop-entry-media-link{display:block;cursor:zoom-in;}
 .drop-entry-media{display:block;width:65%;height:auto;max-height:45vh;object-fit:contain;margin:0 auto;}
 .drop-piece-link{display:block;padding:12px 20px 0;}
-/* Mobile: entry box (with the piece) sits right under the title, above How It Works */
+/* Mobile: the piece's photo/video sits right under the page header,
+   then the title + description, then the entry box, then How It Works */
 @media(max-width:860px){
   .drop-hero{gap:0;}
   .drop-left{display:contents;}
-  .drop-entry-card{order:1;margin-top:22px;width:100%;}
+  .drop-entry-card{display:contents;}
+  .drop-media{order:-1;width:100%;background:var(--panel);border:1px solid var(--rule);border-radius:16px;overflow:hidden;padding-bottom:12px;margin-bottom:22px;}
+  .drop-entry-main{order:1;margin-top:22px;width:100%;background:var(--panel);border:1px solid var(--rule);border-radius:16px;overflow:hidden;}
   .drop-how{order:2;}
 }
 

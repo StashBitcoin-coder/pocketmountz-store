@@ -170,6 +170,7 @@ export default function DropClient({ drop }) {
         </div>
 
         <div className="drop-entry-card">
+          <div className="drop-media">
           <div className={'drop-entry-img' + (drop.image_url ? ' has-media' : '')}>
             {drop.image_url && (
               // whole photo/video shown (not cropped); click opens the piece popup, like the auction
@@ -190,8 +191,10 @@ export default function DropClient({ drop }) {
           {drop.product_handle && (
             <a className="auction-piece-link drop-piece-link" href="#piece" onClick={openPiece}>View the piece →</a>
           )}
+          </div>
           {showPiece && <PieceModal handle={drop.product_handle} onClose={closePiece} backLabel="Back to the drop" />}
 
+          <div className="drop-entry-main">
           <div className="drop-entry-body">
             {cd && (phase === 'upcoming' || phase === 'open') && (
               <>
@@ -297,6 +300,7 @@ export default function DropClient({ drop }) {
                 <SignupForm source="drop" />
               </div>
             )}
+          </div>
           </div>
         </div>
       </div>
