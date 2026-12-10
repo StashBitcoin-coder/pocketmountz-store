@@ -1,4 +1,7 @@
 import Header from '../Header';
+import { pageMeta } from '../../lib/seo';
+
+export const metadata = pageMeta('/auctions', 'Auction', 'One piece. Highest bid wins.');
 import PageBackdrop from '../PageBackdrop';
 import AuctionsClient from './AuctionsClient';
 

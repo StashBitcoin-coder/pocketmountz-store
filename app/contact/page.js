@@ -2,7 +2,9 @@ import Header from '../Header';
 import PageBackdrop from '../PageBackdrop';
 import ContactForm from './ContactForm';
 
-export const metadata = { title: 'Contact — PocketMountz' };
+import { pageMeta } from '../../lib/seo';
+
+export const metadata = pageMeta('/contact', 'Contact', 'Questions, press, wholesale, or want to make work with us? Get in touch with PocketMountz.');
 
 export default function ContactPage() {
   return (

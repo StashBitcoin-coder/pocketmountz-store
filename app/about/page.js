@@ -1,9 +1,12 @@
 import Header from '../Header';
+import { pageMeta } from '../../lib/seo';
 import PageBackdrop from '../PageBackdrop';
 import AboutContent from './AboutContent';
 import { shopify } from '../../lib/shopify';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata = pageMeta('/about', 'About', 'PocketMountz publishes officially licensed Stephen Curry fine art collectibles: museum-quality pieces made by real artists, built to last, with provenance you can verify.');
 
 export default async function About() {
   let artists = [];

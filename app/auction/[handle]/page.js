@@ -4,6 +4,23 @@ import PageBackdrop from '../../PageBackdrop';
 import AuctionClient from './AuctionClient';
 import { notFound } from 'next/navigation';
 import { withShopHandle } from '../../../lib/auctionLinks';
+import { pageMeta } from '../../../lib/seo';
+import { isVideoUrl } from '../../../lib/media';
+
+// Title + preview for a single auction, e.g. "King of the Bay 2/5 AUTOGRAPHED — Auction | PocketMountz"
+export async function generateMetadata({ params }) {
+  const { handle: rawHandle } = await params;
+  let handle = rawHandle;
+  try { handle = decodeURIComponent(rawHandle); } catch (e) {}
+  try {
+    const rows = await getDb()`SELECT product_title, image_url FROM auctions WHERE product_handle = ${handle}`;
+    if (rows.length) {
+      const img = rows[0].image_url && !isVideoUrl(rows[0].image_url) ? rows[0].image_url : null;
+      return pageMeta('/auction/' + encodeURIComponent(handle), rows[0].product_title + ' — Auction', 'One piece. Highest bid wins.', img);
+    }
+  } catch (e) {}
+  return { title: 'Auction' };
+}
 
 // Never reuse saved replies from the database, email or Shopify — always ask fresh.
 export const fetchCache = 'force-no-store';

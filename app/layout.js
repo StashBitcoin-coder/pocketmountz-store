@@ -3,9 +3,14 @@ import { CartProvider } from './CartContext';
 import CartDrawer from './CartDrawer';
 import Footer from './Footer';
 
+import { SITE_URL } from '../lib/seo';
+
 export const metadata = {
-  title: 'PocketMountz',
-  description: 'Fine art collectables, sealed on Bitcoin.'
+  metadataBase: new URL(SITE_URL),
+  title: { default: 'PocketMountz | Fine art collectibles, sealed on Bitcoin', template: '%s | PocketMountz' },
+  description: 'Fine art collectibles, sealed on Bitcoin.',
+  openGraph: { type: 'website', siteName: 'PocketMountz', images: [{ url: '/og.png', width: 1200, height: 630, alt: 'PocketMountz' }] },
+  twitter: { card: 'summary_large_image', images: ['/og.png'] },
 };
 
 export default function RootLayout({ children }) {

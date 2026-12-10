@@ -1,10 +1,13 @@
 import { shopify } from '../lib/shopify';
 import Header from './Header';
+import { pageMeta } from '../lib/seo';
 import PageBackdrop from './PageBackdrop';
 import SignupForm from './SignupForm';
 import { dropProductHandles } from '../lib/drops';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata = Object.assign(pageMeta('/', null, 'PocketMountz publishes officially licensed Stephen Curry fine art collectibles: museum-quality pieces made by real artists, built to last, with provenance you can verify.'), { title: { absolute: 'PocketMountz | Fine art collectibles, sealed on Bitcoin' } });
 
 function wasPrice(p) {
   var was = p.compareAtPriceRange && p.compareAtPriceRange.maxVariantPrice;

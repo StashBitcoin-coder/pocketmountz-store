@@ -1,5 +1,8 @@
 import { shopify } from '../../lib/shopify';
 import Header from '../Header';
+import { pageMeta } from '../../lib/seo';
+
+export const metadata = pageMeta('/collection', 'The Collection', 'Every PocketMountz piece in one place: officially licensed Stephen Curry fine art collectibles in RAW, RWA and SCRIPTED editions.');
 import PageBackdrop from '../PageBackdrop';
 import Browse from '../Browse';
 import { getDb } from '../../lib/db';

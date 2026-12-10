@@ -1,4 +1,7 @@
 import Header from '../Header';
+import { pageMeta } from '../../lib/seo';
+
+export const metadata = pageMeta('/drop', 'The Drop', 'Limited editions. Free to enter. Luck of the draw.');
 import PageBackdrop from '../PageBackdrop';
 import DropClient from './DropClient';
 import { getCurrentDrop } from '../../lib/drops';
