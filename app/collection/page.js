@@ -70,9 +70,17 @@ export default async function Collection() {
 
   // Live auctions, keyed by Shopify variant, so "View Auction" opens our auction page
   let auctionByVariant = {};
+  // the bid to show instead of the Shopify price while a piece is on auction
+  let auctionBid = {};
   try {
-    const rows = await getDb()`SELECT variant_id, product_handle FROM auctions WHERE status = 'active' AND ends_at > NOW()`;
-    rows.forEach(function (r) { if (r.variant_id) auctionByVariant[r.variant_id] = r.product_handle; });
+    const rows = await getDb()`SELECT variant_id, product_handle, current_bid, starting_bid, starts_at FROM auctions WHERE status = 'active' AND ends_at > NOW()`;
+    rows.forEach(function (r) {
+      if (r.variant_id) auctionByVariant[r.variant_id] = r.product_handle;
+      auctionBid[r.product_handle] = {
+        amount: Number(r.current_bid) > 0 ? Number(r.current_bid) : Number(r.starting_bid),
+        upcoming: !!r.starts_at && new Date(r.starts_at) > new Date(),
+      };
+    });
   } catch (e) {}
 
   return (
@@ -80,7 +88,7 @@ export default async function Collection() {
       <PageBackdrop />
       <Header />
       <div className="wrap collection-wrap">
-        <Browse collections={collections} auctionByVariant={auctionByVariant} />
+        <Browse collections={collections} auctionByVariant={auctionByVariant} auctionBid={auctionBid} />
       </div>
     </>
   );

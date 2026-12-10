@@ -19,7 +19,14 @@ function initials(name) {
   return name.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
 }
 
-export default function Browse({ collections, auctionByVariant }) {
+export default function Browse({ collections, auctionByVariant, auctionBid }) {
+  // While a piece is on auction: "Current bid $X" (or "Starting bid $X" before it opens) instead of its shop price
+  function bidLabel(p) {
+    var h = liveAuctionFor(p);
+    var b = h && auctionBid ? auctionBid[h] : null;
+    if (!b) return null;
+    return (b.upcoming ? 'Starting bid ' : 'Current bid ') + money({ amount: b.amount });
+  }
   // Handle of the live auction for this product, if it's being auctioned right now
   function liveAuctionFor(p) {
     if (!auctionByVariant || !p.variants) return null;
@@ -225,7 +232,7 @@ export default function Browse({ collections, auctionByVariant }) {
                   <div className="pm">
                     <div className="pt">{p.title}</div>
                     <div className="pfoot">
-                      <span className="pp">{wasPrice(p) && <s className="pp-was">{money(wasPrice(p))}</s>}{money(p.priceRange.minVariantPrice)}</span>
+                      <span className="pp">{bidLabel(p) ? bidLabel(p) : <>{wasPrice(p) && <s className="pp-was">{money(wasPrice(p))}</s>}{money(p.priceRange.minVariantPrice)}</>}</span>
                       <span className={'btag' + (!p.availableForSale ? ' btag-sold' : '')}>
                         {!p.availableForSale ? 'Sold' : (p.tags.includes('sale:auction') || liveAuctionFor(p)) ? 'Auction' : 'Buy Now'}
                       </span>
@@ -295,7 +302,7 @@ export default function Browse({ collections, auctionByVariant }) {
             </div>
             <div className="modal-info">
               <h2>{modal.title}</h2>
-              <div className="modal-price">{wasPrice(modal, picked) && <s className="pp-was">{money(wasPrice(modal, picked))}</s>}{money(picked && picked.price ? picked.price : modal.priceRange.minVariantPrice)}</div>
+              <div className="modal-price">{bidLabel(modal) ? bidLabel(modal) : <>{wasPrice(modal, picked) && <s className="pp-was">{money(wasPrice(modal, picked))}</s>}{money(picked && picked.price ? picked.price : modal.priceRange.minVariantPrice)}</>}</div>
               {modal.availableForSale && optionsOf(modal).length > 0 && !liveAuctionFor(modal) && !modal.tags.includes('sale:auction') && (
                 <div className="modal-options">
                   <div className="modal-options-label">Choose your number{picked ? ': ' + picked.title : ''}</div>

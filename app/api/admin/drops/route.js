@@ -146,9 +146,9 @@ export async function POST(req) {
                 <div style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#C8A44A;margin-bottom:16px;">PocketMountz ◆ Drop Winner</div>
                 <h1 style="font-weight:800;font-size:28px;color:#F1F1F1;line-height:1.1;margin:0 0 20px;">You were drawn, ${esc(w.name)}.</h1>
                 <p style="margin:0 0 16px;">Your name came up in the <strong style="color:#F1F1F1;">${esc(drop.title)}</strong> drop.
-                  Your edition number is <strong style="color:#C8A44A;">${esc(v.title)}</strong>.</p>
+                  Your 1/1 holographic back is <strong style="color:#C8A44A;">${esc(v.title)}</strong>.</p>
                 ${url
-                  ? `<p style="margin:0 0 24px;"><a href="${esc(url)}" style="display:inline-block;background:#C8A44A;color:#000;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:8px;">Buy edition ${esc(v.title)}${v.price ? ' — $' + Number(v.price.amount).toLocaleString() : ''}</a></p>`
+                  ? `<p style="margin:0 0 24px;"><a href="${esc(url)}" style="display:inline-block;background:#C8A44A;color:#000;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:8px;">Buy ${esc(v.title)}${v.price ? ' — $' + Number(v.price.amount).toLocaleString() : ''}</a></p>`
                   : `<p style="margin:0 0 24px;">We'll email your checkout link shortly.</p>`}
                 <p style="margin:0 0 8px;font-size:13px;color:#7E7E7E;">Please complete your purchase within <strong style="color:#C9C9C9;">${PAY_HOURS} hours</strong>. Unclaimed pieces may be offered to other entrants.</p>
                 <div style="margin-top:32px;padding-top:20px;border-top:1px solid #2A2A2A;font-size:11px;color:#7E7E7E;">PocketMountz · Questions? Reply to this email.</div>

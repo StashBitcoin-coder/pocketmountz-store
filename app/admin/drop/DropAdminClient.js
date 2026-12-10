@@ -132,7 +132,7 @@ export default function DropAdminClient() {
   }
 
   async function draw(d) {
-    if (!confirm('Run the draw for "' + d.title + '" now?\n\n' + d.entry_count + ' entries. Winners get an email with their edition number and a checkout link.\n\nThis can only be done once.')) return;
+    if (!confirm('Run the draw for "' + d.title + '" now?\n\n' + d.entry_count + ' entries. Winners get an email with their 1/1 holographic back and a checkout link.\n\nThis can only be done once.')) return;
     setBusy(true); setMsg(''); setDrawResult(null);
     var r = await call('draw', { id: d.id });
     setBusy(false);
@@ -322,7 +322,7 @@ export default function DropAdminClient() {
             </div>
           )}
           <p className="admin-setting-desc" style={{ marginTop: 24 }}>
-            Once entry closes, press <strong>Run Draw</strong>. Each winner gets a random edition number that’s still for sale and an email with a checkout link for that number. The draw can only run once.
+            Once entry closes, press <strong>Run Draw</strong>. Each winner gets a random holographic back variant (a 1/1 edition) that’s still for sale, and an email with a checkout link for that piece. The draw can only run once.
           </p>
         </div>
       </div>
